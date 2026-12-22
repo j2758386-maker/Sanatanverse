@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SANATANVERSE</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at center, #713b16 0%, #301006 45%, #090303 100%);
+    color: #ffdf91;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 750px;
+    height: 750px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(255,190,75,0.25);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #d58b29, inset 0 0 50px #a85b16;
+    background: repeating-conic-gradient(
+        transparent 0deg 9deg,
+        rgba(255,197,100,0.12) 10deg 11deg
+    );
+    animation: rotate 80s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, gold, transparent),
+        radial-gradient(3px 3px at 40% 80%, white, transparent),
+        radial-gradient(2px 2px at 85% 65%, gold, transparent),
+        radial-gradient(2px 2px at 15% 75%, white, transparent);
+    background-size: 250px 250px;
+    animation: sparkle 4s infinite alternate;
+    z-index: 1;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: 1px solid #ffd36a;
+    background: linear-gradient(135deg, #4a1905, #a6530c, #e5a52e);
+    color: #ffe6a3;
+    padding: 16px 40px;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 40px;
+    border-radius: 40px;
+    box-shadow: 0 0 10px #d99532,
+                0 0 25px rgba(255,174,48,0.5);
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(135deg, #8a3d08, #e6a52e);
+    box-shadow: 0 0 15px gold, 0 0 40px orange;
+    color: white;
+}
+
+/* HOME PAGE */
+
+#home {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+}
+
+.container {
+    max-width: 100%;
+}
+
+.om {
+    font-size: 75px;
+    color: #ffd36a;
+    text-shadow: 0 0 25px #ff9d00;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 8vw, 100px);
+    letter-spacing: 12px;
+    background: linear-gradient(90deg, #fff1b5, #e9a52e, #fff4c5, #c47b19);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px #ff9d32);
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 8px #c77a20); }
+    to { filter: drop-shadow(0 0 30px #ffcf65); }
+}
+
+.line {
+    width: 250px;
+    height: 2px;
+    margin: 30px auto;
+    background: linear-gradient(to right, transparent, gold, transparent);
+}
+
+p {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #ffe4ad;
+    text-shadow: 0 0 15px orange;
+}
+
+.subtitle {
+    margin-top: 20px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #d9b77e;
+}
+
+/* PARTICLES */
+
+.particle {
+    position: fixed;
+    bottom: -20px;
+    color: #ffcc66;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* NAVIGATION */
+
+nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 1px solid rgba(255,190,75,0.3);
+}
+
+.logo {
+    color: #ffd36a;
+    font-size: 23px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px orange;
+}
+
+nav button {
+    margin: 0;
+    padding: 12px 25px;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 40px;
+}
+
+.section-heading {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 45px);
+    color: #ffcc75;
+    text-shadow: 0 0 20px orange;
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.section-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 30px 7%;
+}
+
+.divine-card {
+    min-height: 190px;
+    background: linear-gradient(145deg, #3b1009, #160505);
+    border: 1px solid #b87932;
+    border-radius: 18px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 0 15px rgba(180,70,20,.2);
+}
+
+.divine-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px #a83b18;
+    border-color: #ffbd60;
+}
+
+.symbol {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.divine-card h3 {
+    color: #ffcc75;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.divine-card p {
+    color: #d6a58a;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* SHIV PAGE */
+
+/* VISHNU DIVINE INTERFACE */
+#vishnuPage {
+    display:none; min-height:100vh; position:relative; z-index:2;
+    text-align:center; padding-bottom:50px; overflow:hidden;
+    background: linear-gradient(rgba(5,20,35,.42),rgba(5,20,35,.68)),
+      radial-gradient(circle at top, #276b86 0%, #102c4b 48%, #071323 100%);
+}
+#vishnuPage nav, #vishnuPage .shiv-content { position:relative; z-index:3; }
+
+/* DIVINE MOUNT KAILASH BACKGROUND */
+
+#shivPage {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-bottom: 50px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(3, 12, 25, 0.35),
+            rgba(3, 12, 25, 0.55)
+        ),
+        url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Mt_Kailash.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#shivPage nav,
+.shiv-content {
+    position: relative;
+    z-index: 2;
+}
+
+.shiv-content {
+    padding: 65px 20px;
+}
+
+.shiv-symbol {
+    font-size: 100px;
+    color: #ffb45c;
+    text-shadow: 0 0 30px red, 0 0 60px orange;
+}
+
+.shiv-content h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    letter-spacing: 5px;
+    color: #ffd18a;
+    background: none;
+    -webkit-text-fill-color: #ffd18a;
+    text-shadow: 0 0 25px #ff3c18;
+    margin: 25px 0;
+}
+
+.shiv-content h2 {
+    color: #ffb66e;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.shiv-content p {
+    max-width: 750px;
+    margin: auto;
+    color: #f2d2bd;
+    font-size: 18px;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* SHIV AARTI SECTION */
+
+.aarti-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.aarti-title {
+    text-align: center;
+    color: #ffdb9a;
+    font-size: 35px;
+    letter-spacing: 3px;
+    margin: 35px 0;
+    text-shadow: 0 0 20px orange;
+}
+
+.aarti-box {
+    background: rgba(10, 17, 30, 0.82);
+    border: 1px solid #c99550;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 25px 0;
+    box-shadow: 0 0 25px rgba(255, 174, 70, 0.2);
+}
+
+.aarti-box h2 {
+    color: #ffd28a;
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.aarti-text {
+    color: #fff0d0;
+    font-size: 19px;
+    line-height: 2.1;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: none;
+}
+
+.meaning-text {
+    color: #f4dfc4;
+    font-size: 17px;
+    line-height: 2;
+    letter-spacing: 0.5px;
+}
+
+.meaning-text h3 {
+    color: #ffc777;
+    margin: 20px 0 8px;
+}
+
+@media(max-width:600px) {
+    .aarti-box {
+        padding: 20px 12px;
+    }
+
+    .aarti-text {
+        font-size: 16px;
+    }
+}
+
+/* SHIV MANTRA SECTIONS */
+
+.mantra-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.mantra-box {
+    background: rgba(8, 19, 35, 0.88);
+    border: 1px solid #d6a65c;
+    border-radius: 20px;
+    padding: 35px 25px;
+    margin: 35px 0;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(255, 190, 90, 0.2);
+}
+
+.mantra-box h2 {
+    color: #ffd28a;
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px orange;
+}
+
+.mantra-sanskrit {
+    color: #fff0ce;
+    font-size: 27px;
+    line-height: 2.2;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(255, 190, 90, 0.4);
+}
+
+.mantra-meaning {
+    color: #f4dfc4;
+    font-size: 18px;
+    line-height: 2;
+    letter-spacing: 1px;
+    text-align: left;
+    margin-top: 25px;
+    border-top: 1px solid rgba(255, 200, 120, 0.3);
+    padding-top: 20px;
+}
+
+.mantra-meaning strong {
+    color: #ffc777;
+}
+
+@media(max-width:600px) {
+    .mantra-sanskrit {
+        font-size: 21px;
+    }
+
+    .mantra-box {
+        padding: 25px 15px;
+    }
+}
+
+/* SHIV TANDAV STOTRAM */
+
+.tandav-container {
+    position: relative;
+    z-index: 3;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.tandav-box {
+    background: rgba(8, 15, 30, 0.91);
+    border: 1px solid #d6a65c;
+    border-radius: 20px;
+    padding: 35px 25px;
+    margin: 35px 0;
+    box-shadow: 0 0 25px rgba(255, 180, 70, 0.2);
+}
+
+.tandav-box h2 {
+    text-align: center;
+    color: #ffd28a;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.tandav-verse {
+    color: #fff0d0;
+    text-align: center;
+    font-size: 21px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+}
+
+.tandav-meaning {
+    color: #f4dfc4;
+    font-size: 17px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.tandav-meaning h3 {
+    color: #ffc777;
+    margin: 20px 0 8px;
+}
+
+.tandav-note {
+    text-align: center;
+    color: #e6c18e;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+
+/* SHIV MENU + INDIVIDUAL CONTENT PANELS */
+.shiv-menu {
+    max-width: 1050px;
+    margin: 35px auto 55px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+.shiv-menu-button {
+    min-height: 125px;
+    border: 1px solid rgba(255,218,145,.85);
+    border-radius: 18px;
+    padding: 22px 15px;
+    color: #fff0c8;
+    background:
+      linear-gradient(145deg, rgba(13,29,49,.92), rgba(67,30,16,.88)),
+      radial-gradient(circle at top, rgba(255,198,105,.3), transparent 70%);
+    box-shadow: 0 0 18px rgba(255,190,90,.28), inset 0 0 22px rgba(255,210,130,.08);
+    text-shadow: 0 0 12px rgba(255,180,70,.65);
+    letter-spacing: 1.5px;
+    font-size: 17px;
+    line-height: 1.6;
+    transition: .3s;
+    margin: 0;
+}
+.shiv-menu-button span { display:block; font-size:34px; margin-bottom:8px; }
+.shiv-menu-button:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: linear-gradient(145deg, rgba(72,34,13,.96), rgba(126,66,23,.94));
+}
+.shiv-panel { display:none; max-width:1100px; margin:25px auto; padding:15px 22px 40px; position:relative; z-index:4; }
+.content-card {
+    background: rgba(5,15,29,.90);
+    border: 1px solid rgba(225,177,101,.85);
+    border-radius: 20px;
+    padding: 32px 26px;
+    margin: 25px 0;
+    box-shadow: 0 0 28px rgba(255,180,70,.20), inset 0 0 25px rgba(90,140,190,.08);
+    text-align:center;
+}
+.content-card h2 { color:#ffdc9b; margin-bottom:25px; font-size:clamp(21px,3vw,29px); letter-spacing:1px; }
+.sacred-text {
+    color:#fff2d8;
+    font-size:20px;
+    line-height:2.15;
+    letter-spacing:.35px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+.meaning {
+    color:#f4e3ca;
+    text-align:left;
+    font-size:17px;
+    line-height:2;
+    margin-top:25px;
+    border-top:1px solid rgba(255,205,130,.28);
+    padding-top:20px;
+}
+.meaning h3 { color:#ffca78; margin:20px 0 5px; font-size:18px; }
+.meaning p { color:#f4e3ca; font-size:16px; letter-spacing:.2px; line-height:1.9; text-shadow:none; }
+.note { color:#ffd38d; margin-top:25px; font-size:16px; letter-spacing:1px; }
+.panel-back { margin:15px 0 30px; }
+.shiv-menu-intro { color:#ffe4b4; font-size:16px; letter-spacing:1.5px; margin:12px auto 0; }
+@media(max-width:600px) {
+    .shiv-menu { padding:14px; gap:14px; }
+    .shiv-menu-button { min-height:105px; font-size:15px; }
+    .content-card { padding:24px 14px; }
+    .sacred-text { font-size:17px; line-height:2; }
+    .meaning { font-size:15px; }
+}
+
+
+/* SHREE RADHA — COSMIC DIVINE LOVE */
+#radhaPage { display:none; min-height:100vh; position:relative; z-index:2; text-align:center; padding-bottom:55px; overflow:hidden; background: radial-gradient(ellipse at 50% 0%, rgba(255,170,220,.34), transparent 42%), radial-gradient(circle at 15% 30%, rgba(126,83,204,.34), transparent 32%), radial-gradient(circle at 85% 65%, rgba(255,105,170,.22), transparent 35%), linear-gradient(145deg,#160b35 0%,#32104f 42%,#120d32 100%); }
+#radhaPage:before { content:"✦   ·    ✧       ✦      ·      ✧       ✦"; position:absolute; inset:0; color:rgba(255,224,247,.45); font-size:25px; letter-spacing:24px; line-height:100px; pointer-events:none; }
+#radhaPage nav, #radhaPage .shiv-content { position:relative; z-index:2; }
+#radhaPage .shiv-symbol { color:#ffc6e9; text-shadow:0 0 24px #ff7ac8,0 0 55px #9b62ff; }
+#radhaPage .shiv-content h1 { color:#ffe0f2; -webkit-text-fill-color:#ffe0f2; text-shadow:0 0 24px #ef75c1,0 0 45px #8656db; }
+#radhaPage .shiv-content h2 { color:#f7bce4; }
+
+
+/* KRISHNA - PEACOCK COSMIC THEME */
+#krishnaPage { display:none; min-height:100vh; position:relative; z-index:2; text-align:center; padding-bottom:55px; overflow:hidden; background:radial-gradient(ellipse at 50% 0%,rgba(70,220,220,.30),transparent 42%),radial-gradient(circle at 12% 38%,rgba(35,100,190,.38),transparent 34%),radial-gradient(circle at 88% 65%,rgba(35,190,160,.25),transparent 35%),linear-gradient(145deg,#06172d 0%,#092c48 45%,#10113c 100%); }
+#krishnaPage:before { content:"🦚   ✦   ✧      ·      ✦    🪶     ✧      ✦"; position:absolute; inset:0; color:rgba(190,255,242,.38); font-size:24px; letter-spacing:18px; line-height:105px; pointer-events:none; }
+#krishnaPage nav,#krishnaPage .shiv-content { position:relative; z-index:2; }
+#krishnaPage .shiv-symbol { color:#a8fff0; text-shadow:0 0 24px #20d9c2,0 0 55px #397cff; }
+#krishnaPage .shiv-content h1 { color:#d1fff4; -webkit-text-fill-color:#d1fff4; text-shadow:0 0 24px #21cdbb,0 0 45px #477dff; }
+#krishnaPage .shiv-content h2 { color:#a8e8ed; }
+#krishnaPage .shiv-menu-button { border-color:rgba(125,245,224,.55); }
+
+
+
+/* LIVE DIVINE SCENES — animated motifs stay behind the content */
+#shivPage, #vishnuPage, #radhaPage, #krishnaPage, #ramPage { isolation:isolate; }
+#shivPage { background:radial-gradient(ellipse at 50% 5%,rgba(95,180,255,.25),transparent 38%),linear-gradient(145deg,#030b20,#10284a 48%,#090616); }
+#vishnuPage { background:radial-gradient(ellipse at 50% 0%,rgba(85,220,255,.28),transparent 42%),linear-gradient(145deg,#061b38,#07516a 48%,#061329); }
+#radhaPage { background:radial-gradient(ellipse at 50% 0%,rgba(255,190,225,.38),transparent 42%),linear-gradient(145deg,#210b42,#581a68 50%,#180d39); }
+#krishnaPage { background:radial-gradient(ellipse at 50% 0%,rgba(74,238,218,.28),transparent 42%),linear-gradient(145deg,#03182d,#07505a 50%,#11133d); }
+#ramPage { display:none; min-height:100vh; position:relative; z-index:2; overflow:hidden; isolation:isolate; text-align:center; padding:25px 20px 70px; background:radial-gradient(ellipse at 50% 12%,rgba(255,208,118,.25),transparent 42%),linear-gradient(145deg,#321006,#7a3510 48%,#160b12); }
+#ramPage nav,#ramPage .ram-content { position:relative; z-index:3; }
+#ramPage .ram-content { padding:65px 20px; }
+#ramPage .ram-symbol { font-size:clamp(80px,14vw,150px); color:#ffd47b; filter:drop-shadow(0 0 22px #ff9f38); animation:ramAura 3s ease-in-out infinite alternate; }
+#ramPage h1 { color:#ffe6a8; -webkit-text-fill-color:#ffe6a8; text-shadow:0 0 22px #ff9d36,0 0 48px #c45b18; }
+#ramPage h2 { color:#ffce82; letter-spacing:3px; margin-top:20px; }
+#ramPage .ram-sub { margin:30px auto; max-width:760px; color:#ffe7bd; font-size:18px; line-height:1.9; letter-spacing:1px; }
+@keyframes ramAura { from{transform:scale(.97);filter:drop-shadow(0 0 12px #ff9f38)} to{transform:scale(1.04);filter:drop-shadow(0 0 38px #ffd16a)} }
+.divine-scene { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+.divine-scene .scene-item { position:absolute; display:block; user-select:none; pointer-events:none; filter:drop-shadow(0 0 12px currentColor); }
+.scene-lightning { position:absolute; inset:-10%; opacity:0; background:linear-gradient(115deg,transparent 42%,rgba(170,220,255,.5) 48%,transparent 52%),linear-gradient(72deg,transparent 65%,rgba(255,255,255,.35) 68%,transparent 71%); mix-blend-mode:screen; animation:lightningFlash 7s infinite; }
+@keyframes lightningFlash { 0%,86%,89%,92%,100%{opacity:0} 87%,91%{opacity:.8} 88%,90%{opacity:.12} }
+.damru { top:18%; left:12%; font-size:clamp(35px,6vw,70px); animation:damruMove 5s ease-in-out infinite; }
+@keyframes damruMove { 0%,100%{transform:translateY(0) rotate(-16deg)} 50%{transform:translateY(35px) rotate(16deg)} }
+.vishnu-shesh { top:13%; left:4%; font-size:clamp(65px,11vw,125px); animation:sheshFloat 7s ease-in-out infinite; }
+.vishnu-chakra { top:18%; right:8%; font-size:clamp(55px,9vw,100px); animation:chakraSpin 12s linear infinite; }
+@keyframes chakraSpin { to{transform:rotate(360deg)} }
+@keyframes sheshFloat { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(24px) rotate(4deg)} }
+.flower-petal { top:-12%; font-size:clamp(20px,3vw,36px); animation:petalFall linear infinite; }
+@keyframes petalFall { 0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0} 10%{opacity:.95} 50%{transform:translate3d(55px,55vh,0) rotate(220deg)} 100%{transform:translate3d(-35px,115vh,0) rotate(520deg);opacity:0} }
+.krishna-peacock { top:12%; left:8%; font-size:clamp(55px,9vw,100px); transform-origin:top center; animation:peacockSwing 4s ease-in-out infinite; }
+.krishna-flute { right:9%; top:34%; font-size:clamp(45px,7vw,78px); animation:fluteFloat 5s ease-in-out infinite; }
+@keyframes peacockSwing { 0%,100%{transform:rotate(-12deg) translateY(0)} 50%{transform:rotate(12deg) translateY(18px)} }
+@keyframes fluteFloat { 0%,100%{transform:translateY(0) rotate(-12deg)} 50%{transform:translateY(-28px) rotate(12deg)} }
+.ram-bow { top:17%; left:7%; font-size:clamp(60px,10vw,110px); animation:bowGlow 4s ease-in-out infinite alternate; }
+.ram-arrow { top:42%; right:-15%; font-size:clamp(45px,7vw,78px); animation:arrowGlide 8s ease-in-out infinite; }
+@keyframes bowGlow { from{transform:rotate(-12deg);filter:drop-shadow(0 0 8px #ffb347)} to{transform:rotate(12deg);filter:drop-shadow(0 0 28px #ffe29a)} }
+@keyframes arrowGlide { 0%,100%{right:-15%;opacity:0} 15%,75%{right:8%;opacity:.9} 90%{right:110%;opacity:0} }
+@media (prefers-reduced-motion:reduce) { .divine-scene *,#ramPage .ram-symbol { animation:none!important; } }
+
+
+
+/* REALISTIC COSMIC ATMOSPHERE — Radha page deliberately excluded */
+#shivPage, #vishnuPage, #krishnaPage, #ramPage { background-size:cover; background-attachment:fixed; }
+#shivPage {
+  background-color:#030817;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(112,174,255,.25), transparent 38%),
+    radial-gradient(ellipse at 18% 72%, rgba(55,91,160,.20), transparent 38%),
+    radial-gradient(ellipse at 82% 62%, rgba(114,73,175,.16), transparent 34%),
+    linear-gradient(160deg,#020611 0%,#091a35 48%,#080817 100%);
+}
+#vishnuPage {
+  background-color:#031426;
+  background-image:
+    radial-gradient(ellipse at 50% 22%, rgba(92,222,255,.27), transparent 38%),
+    radial-gradient(ellipse at 12% 80%, rgba(31,116,173,.24), transparent 42%),
+    radial-gradient(ellipse at 88% 72%, rgba(31,86,167,.22), transparent 38%),
+    linear-gradient(155deg,#020b1e 0%,#063451 48%,#07152f 100%);
+}
+#krishnaPage {
+  background-color:#031522;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(82,239,210,.24), transparent 38%),
+    radial-gradient(ellipse at 14% 75%, rgba(35,143,132,.22), transparent 40%),
+    radial-gradient(ellipse at 85% 65%, rgba(67,111,211,.23), transparent 38%),
+    linear-gradient(150deg,#020c20 0%,#06444a 48%,#10143b 100%);
+}
+#ramPage {
+  background-color:#160b08;
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(255,211,130,.28), transparent 40%),
+    radial-gradient(ellipse at 15% 78%, rgba(173,80,30,.22), transparent 40%),
+    radial-gradient(ellipse at 86% 70%, rgba(255,159,66,.15), transparent 38%),
+    linear-gradient(155deg,#100706 0%,#51200d 48%,#160a10 100%);
+}
+/* Deep-space star haze and slow aurora movement */
+#shivPage::before, #vishnuPage::before, #krishnaPage::before, #ramPage::before {
+  content:""; position:absolute; inset:-35%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.85) 98%,transparent),
+    radial-gradient(1px 1px at 28% 72%,rgba(255,255,255,.7) 98%,transparent),
+    radial-gradient(2px 2px at 66% 28%,rgba(255,255,255,.75) 98%,transparent),
+    radial-gradient(1px 1px at 83% 63%,rgba(255,255,255,.75) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 48% 88%,rgba(255,255,255,.65) 98%,transparent),
+    radial-gradient(ellipse at 50% 50%,rgba(109,167,255,.10),transparent 56%);
+  background-size:330px 280px,410px 360px,370px 320px,450px 390px,390px 340px,100% 100%;
+  opacity:.7; animation:cosmicDrift 58s linear infinite;
+}
+#shivPage::after, #vishnuPage::after, #krishnaPage::after, #ramPage::after {
+  content:""; position:absolute; inset:-20%; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.045),transparent 48%);
+  mix-blend-mode:screen; animation:divineBreath 9s ease-in-out infinite alternate;
+}
+@keyframes cosmicDrift { from{transform:translate3d(-2%,0,0) rotate(0deg)} to{transform:translate3d(2%,1%,0) rotate(5deg)} }
+@keyframes divineBreath { from{opacity:.35;transform:scale(.96)} to{opacity:.9;transform:scale(1.08)} }
+#shivPage .scene-lightning { opacity:0; background:linear-gradient(112deg,transparent 43%,rgba(190,220,255,.20) 48%,rgba(255,255,255,.55) 49%,rgba(140,190,255,.18) 51%,transparent 56%); animation:lightningFlash 8s infinite; }
+#shivPage .shiv-content, #vishnuPage .shiv-content, #krishnaPage .shiv-content, #ramPage .ram-content,
+#shivPage nav, #vishnuPage nav, #krishnaPage nav, #ramPage nav { position:relative; z-index:3; }
+#vishnuPage .shiv-symbol { text-shadow:0 0 24px rgba(104,226,255,.75),0 0 70px rgba(63,139,255,.48); }
+#krishnaPage .shiv-symbol { text-shadow:0 0 25px rgba(92,255,220,.8),0 0 70px rgba(74,143,255,.5); }
+#ramPage .ram-symbol { text-shadow:0 0 28px rgba(255,194,100,.8),0 0 75px rgba(255,117,35,.4); }
+
+
+
+/* NATURAL DIVINE WORLDS — Radha section intentionally untouched */
+#shivPage {
+  background-color:#020713;
+  background-image:
+    radial-gradient(ellipse at 52% 12%,rgba(94,137,190,.20),transparent 34%),
+    radial-gradient(ellipse at 15% 82%,rgba(35,57,91,.28),transparent 42%),
+    linear-gradient(180deg,#020611 0%,#071326 48%,#030711 100%);
+}
+#shivPage::before { opacity:.48; background-image:radial-gradient(1px 1px at 17% 20%,rgba(220,235,255,.8) 98%,transparent),radial-gradient(1.5px 1.5px at 73% 33%,rgba(190,220,255,.65) 98%,transparent),radial-gradient(1px 1px at 48% 78%,rgba(220,235,255,.55) 98%,transparent); background-size:270px 240px,360px 310px,420px 370px; }
+#shivPage .scene-lightning { opacity:0; background:linear-gradient(112deg,transparent 39%,rgba(156,196,238,.08) 46%,rgba(230,242,255,.82) 49%,rgba(120,170,225,.16) 52%,transparent 59%); filter:blur(.4px); animation:shivStormFlash 9s infinite; }
+@keyframes shivStormFlash { 0%,86%,89%,100%{opacity:0} 87%{opacity:.9} 88%{opacity:.12} 88.5%{opacity:.7} }
+.shiv-rain-drop { position:absolute; top:-28px; width:1.5px; border-radius:50%; background:linear-gradient(180deg,rgba(220,240,255,0),rgba(190,220,255,.8),rgba(255,255,255,.18)); box-shadow:0 0 4px rgba(160,205,255,.35); animation:shivRainFall linear infinite; }
+@keyframes shivRainFall { from{transform:translate3d(0,-5vh,0)} to{transform:translate3d(-18px,115vh,0)} }
+#vishnuPage { background-color:#031326; background-image:radial-gradient(ellipse at 50% 12%,rgba(117,205,232,.25),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(24,119,153,.22),transparent 48%),linear-gradient(180deg,#020c20 0%,#07344a 52%,#031326 100%); }
+#vishnuPage::before { opacity:.58; background:radial-gradient(ellipse at 50% 22%,rgba(145,220,255,.16),transparent 42%),radial-gradient(1px 1px at 20% 24%,rgba(230,248,255,.8) 98%,transparent),radial-gradient(1.5px 1.5px at 80% 62%,rgba(230,248,255,.7) 98%,transparent); background-size:100% 100%,310px 280px,390px 340px; animation:cosmicDrift 70s linear infinite; }
+#vishnuPage::after { background:linear-gradient(110deg,transparent 20%,rgba(130,222,255,.055) 50%,transparent 78%),radial-gradient(ellipse at 50% 65%,rgba(95,194,222,.10),transparent 55%); animation:divineBreath 12s ease-in-out infinite alternate; }
+#krishnaPage { background-color:#061522; background-image:radial-gradient(ellipse at 50% 15%,rgba(113,202,190,.20),transparent 38%),radial-gradient(ellipse at 82% 68%,rgba(56,104,145,.18),transparent 40%),linear-gradient(180deg,#061326 0%,#123b42 52%,#07162b 100%); }
+#krishnaPage::before { opacity:.62; background:radial-gradient(ellipse at 50% 50%,rgba(116,205,185,.11),transparent 58%),radial-gradient(1px 1px at 18% 24%,rgba(230,255,244,.8) 98%,transparent),radial-gradient(1px 1px at 77% 72%,rgba(230,255,244,.7) 98%,transparent); background-size:100% 100%,330px 290px,420px 360px; animation:cosmicDrift 65s linear infinite; }
+#krishnaPage::after { background:radial-gradient(ellipse at 50% 85%,rgba(89,190,165,.12),transparent 55%),linear-gradient(90deg,transparent,rgba(174,218,197,.035),transparent); animation:divineBreath 11s ease-in-out infinite alternate; }
+#ramPage { background-color:#170d08; background-image:radial-gradient(ellipse at 50% 9%,rgba(255,211,143,.27),transparent 36%),radial-gradient(ellipse at 50% 75%,rgba(177,92,37,.18),transparent 48%),linear-gradient(180deg,#170c08 0%,#482510 52%,#100a09 100%); }
+#ramPage::before { opacity:.58; background:radial-gradient(ellipse at 50% 22%,rgba(255,215,153,.14),transparent 45%),radial-gradient(1px 1px at 22% 30%,rgba(255,240,211,.8) 98%,transparent),radial-gradient(1px 1px at 79% 68%,rgba(255,231,193,.65) 98%,transparent); background-size:100% 100%,350px 300px,430px 370px; animation:cosmicDrift 75s linear infinite; }
+#ramPage::after { background:linear-gradient(180deg,rgba(255,197,117,.05),transparent 48%),radial-gradient(ellipse at 50% 45%,rgba(255,205,137,.09),transparent 58%); animation:divineBreath 13s ease-in-out infinite alternate; }
+
+
+
+/* IMMERSIVE LIVE ATMOSPHERES — only the four non-Radha deity sections */
+#shivPage, #vishnuPage, #krishnaPage, #ramPage { background-attachment:scroll; }
+#shivPage { background-image:
+  radial-gradient(ellipse at 52% 18%,rgba(120,153,190,.18),transparent 36%),
+  radial-gradient(ellipse at 12% 82%,rgba(48,72,105,.25),transparent 44%),
+  linear-gradient(180deg,#02050d 0%,#07101e 46%,#030710 100%); }
+#shivPage::before { opacity:.42; background-image:
+  radial-gradient(ellipse at 18% 20%,rgba(170,190,215,.13),transparent 30%),
+  radial-gradient(ellipse at 76% 38%,rgba(105,132,170,.10),transparent 34%),
+  radial-gradient(1px 1px at 20% 25%,rgba(225,235,255,.7) 98%,transparent),
+  radial-gradient(1px 1px at 80% 65%,rgba(225,235,255,.6) 98%,transparent);
+  background-size:150% 150%,160% 160%,310px 280px,390px 340px; animation:shivaCloudDrift 34s ease-in-out infinite alternate; }
+#shivPage::after { background:linear-gradient(110deg,transparent 15%,rgba(170,195,225,.035) 48%,transparent 82%),radial-gradient(ellipse at 50% 80%,rgba(105,139,180,.10),transparent 55%); animation:shivaMist 16s ease-in-out infinite alternate; }
+@keyframes shivaCloudDrift { 0%{transform:translate3d(-2%,0,0) scale(1);background-position:0 0,100% 100%,0 0,0 0} 100%{transform:translate3d(3%,1%,0) scale(1.08);background-position:100% 40%,0 60%,30px 20px,-25px 35px} }
+@keyframes shivaMist { 0%{opacity:.2;transform:translateX(-3%) scale(1)} 100%{opacity:.75;transform:translateX(3%) scale(1.08)} }
+.shiv-rain-drop { position:absolute; top:-35px; width:1.3px; border-radius:50%; background:linear-gradient(180deg,transparent,rgba(205,222,244,.78),rgba(235,244,255,.12)); box-shadow:0 0 3px rgba(170,202,238,.25); animation:shivRainFall linear infinite; }
+@keyframes shivRainFall { from{transform:translate3d(0,-5vh,0)} to{transform:translate3d(-22px,118vh,0)} }
+#shivPage .scene-lightning { display:none!important; }
+
+#vishnuPage { background-image:radial-gradient(ellipse at 50% 20%,rgba(87,190,224,.22),transparent 40%),radial-gradient(ellipse at 10% 85%,rgba(15,101,145,.25),transparent 45%),linear-gradient(180deg,#020b1b 0%,#07354b 55%,#031126 100%); }
+#vishnuPage::before { opacity:.65; background-image:radial-gradient(ellipse at 55% 35%,rgba(123,221,240,.17),transparent 42%),radial-gradient(ellipse at 30% 80%,rgba(35,139,176,.13),transparent 45%),radial-gradient(1px 1px at 20% 24%,rgba(220,248,255,.8) 98%,transparent),radial-gradient(1px 1px at 80% 62%,rgba(220,248,255,.7) 98%,transparent); background-size:150% 150%,160% 160%,320px 290px,410px 360px; animation:oceanCurrent 28s ease-in-out infinite alternate; }
+#vishnuPage::after { background:linear-gradient(115deg,transparent 12%,rgba(121,226,239,.09) 48%,transparent 78%),radial-gradient(ellipse at 50% 75%,rgba(78,177,205,.14),transparent 58%); animation:oceanGlow 10s ease-in-out infinite alternate; }
+@keyframes oceanCurrent { 0%{transform:translate(-2%,1%) scale(1);background-position:0 0,100% 100%,0 0,0 0} 100%{transform:translate(2%,-1%) scale(1.09);background-position:100% 30%,0 70%,35px 20px,-25px 30px} }
+@keyframes oceanGlow { from{opacity:.28;transform:translateX(-2%)} to{opacity:.9;transform:translateX(2%)} }
+
+#krishnaPage { background-image:radial-gradient(ellipse at 50% 18%,rgba(83,208,184,.20),transparent 40%),radial-gradient(ellipse at 85% 75%,rgba(66,119,181,.22),transparent 42%),linear-gradient(180deg,#041326 0%,#0b343c 54%,#07142b 100%); }
+#krishnaPage::before { opacity:.68; background-image:radial-gradient(ellipse at 45% 42%,rgba(110,220,194,.16),transparent 44%),radial-gradient(ellipse at 80% 20%,rgba(91,154,190,.12),transparent 38%),radial-gradient(1px 1px at 18% 24%,rgba(230,255,244,.8) 98%,transparent),radial-gradient(1px 1px at 77% 72%,rgba(230,255,244,.7) 98%,transparent); background-size:150% 150%,160% 160%,330px 290px,420px 360px; animation:vrindavanBreeze 25s ease-in-out infinite alternate; }
+#krishnaPage::after { background:radial-gradient(ellipse at 50% 85%,rgba(89,190,165,.16),transparent 55%),linear-gradient(90deg,transparent,rgba(174,218,197,.07),transparent); animation:krishnaBreeze 9s ease-in-out infinite alternate; }
+@keyframes vrindavanBreeze { from{transform:translate(-2%,1%) scale(1);background-position:0 0,100% 100%,0 0,0 0} to{transform:translate(2%,-1%) scale(1.08);background-position:100% 50%,0 30%,25px 18px,-30px 25px} }
+@keyframes krishnaBreeze { from{opacity:.25;transform:translateX(-4%)} to{opacity:.85;transform:translateX(4%)} }
+
+#ramPage { background-image:radial-gradient(ellipse at 50% 12%,rgba(255,210,139,.22),transparent 40%),radial-gradient(ellipse at 12% 80%,rgba(164,83,37,.20),transparent 44%),linear-gradient(180deg,#160b08 0%,#48240f 52%,#10090b 100%); }
+#ramPage::before { opacity:.66; background-image:radial-gradient(ellipse at 50% 25%,rgba(255,220,164,.18),transparent 42%),radial-gradient(ellipse at 78% 76%,rgba(201,121,58,.13),transparent 44%),radial-gradient(1px 1px at 22% 30%,rgba(255,240,211,.8) 98%,transparent),radial-gradient(1px 1px at 79% 68%,rgba(255,231,193,.65) 98%,transparent); background-size:150% 150%,160% 160%,350px 300px,430px 370px; animation:ramSunHaze 32s ease-in-out infinite alternate; }
+#ramPage::after { background:linear-gradient(115deg,transparent 10%,rgba(255,215,155,.08) 50%,transparent 85%),radial-gradient(ellipse at 50% 45%,rgba(255,205,137,.13),transparent 58%); animation:ramAuraFlow 12s ease-in-out infinite alternate; }
+@keyframes ramSunHaze { from{transform:translate(-2%,0) scale(1);background-position:0 0,100% 100%,0 0,0 0} to{transform:translate(2%,1%) scale(1.08);background-position:100% 40%,0 60%,30px 20px,-20px 30px} }
+@keyframes ramAuraFlow { from{opacity:.22;transform:translateY(2%) scale(.98)} to{opacity:.8;transform:translateY(-2%) scale(1.06)} }
+
+.atmosphere-mote { position:absolute; display:block; border-radius:50%; pointer-events:none; animation:ambientRise var(--duration) ease-in-out infinite; will-change:transform,opacity; }
+.vishnu-atmosphere { background:rgba(167,235,255,.9); box-shadow:0 0 8px 2px rgba(97,213,242,.45),0 0 20px rgba(81,177,226,.25); }
+.krishna-atmosphere { background:rgba(173,255,225,.9); box-shadow:0 0 8px 2px rgba(91,232,190,.42),0 0 20px rgba(79,166,209,.25); }
+.ram-atmosphere { background:rgba(255,218,157,.95); box-shadow:0 0 8px 2px rgba(255,184,95,.42),0 0 20px rgba(255,145,65,.25); }
+.shiv-atmosphere { background:rgba(194,215,239,.8); box-shadow:0 0 7px 1px rgba(154,190,225,.35); }
+@keyframes ambientRise { 0%{transform:translate3d(0,25px,0) scale(.65);opacity:0} 18%{opacity:.7} 65%{transform:translate3d(var(--drift),-55vh,0) scale(1.2);opacity:.55} 100%{transform:translate3d(calc(var(--drift) * -0.5),-115vh,0) scale(.7);opacity:0} }
+@media (prefers-reduced-motion:reduce) { #shivPage::before,#shivPage::after,#vishnuPage::before,#vishnuPage::after,#krishnaPage::before,#krishnaPage::after,#ramPage::before,#ramPage::after,.atmosphere-mote,.shiv-rain-drop { animation:none!important; } }
+
+
+/* VISHNU — DEEP PURPLE COSMIC UNIVERSE (Shiv and Radha intentionally untouched) */
+#vishnuPage {
+  background-color:#05020d !important;
+  background-image:
+    radial-gradient(ellipse at 50% 18%,rgba(123,75,190,.26),transparent 38%),
+    radial-gradient(ellipse at 12% 76%,rgba(66,35,116,.30),transparent 43%),
+    radial-gradient(ellipse at 88% 62%,rgba(93,43,145,.23),transparent 42%),
+    linear-gradient(180deg,#03020a 0%,#100820 48%,#05030e 100%) !important;
+}
+#vishnuPage::before {
+  opacity:.78;
+  background-image:
+    radial-gradient(ellipse at 22% 30%,rgba(127,76,196,.20),transparent 34%),
+    radial-gradient(ellipse at 78% 68%,rgba(85,49,156,.20),transparent 38%),
+    radial-gradient(1.5px 1.5px at 15% 20%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 42% 66%,rgba(226,205,255,.85) 98%,transparent),
+    radial-gradient(2px 2px at 76% 34%,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1px 1px at 88% 82%,rgba(220,194,255,.8) 98%,transparent);
+  background-size:150% 150%,160% 160%,280px 250px,340px 310px,390px 330px,430px 370px;
+  animation:vishnuGalaxyDrift 42s ease-in-out infinite alternate;
+}
+#vishnuPage::after {
+  background:
+    radial-gradient(ellipse at 28% 45%,rgba(120,61,191,.17),transparent 46%),
+    radial-gradient(ellipse at 76% 52%,rgba(64,83,171,.13),transparent 48%),
+    linear-gradient(120deg,transparent 15%,rgba(175,125,255,.07) 50%,transparent 82%);
+  animation:vishnuNebulaBreath 13s ease-in-out infinite alternate;
+}
+@keyframes vishnuGalaxyDrift {
+  from{transform:translate3d(-1.5%,1%,0) scale(1);background-position:0 0,100% 100%,0 0,0 0,0 0,0 0}
+  to{transform:translate3d(2%,-1%,0) scale(1.09);background-position:100% 35%,0 65%,35px 90px,-28px 55px,42px -35px,-24px 30px}
+}
+@keyframes vishnuNebulaBreath { from{opacity:.28;transform:scale(.96) translateX(-1%)} to{opacity:.9;transform:scale(1.08) translateX(1%)} }
+.vishnu-falling-star { position:absolute; top:-12vh; width:2px; height:var(--tail); border-radius:99px; pointer-events:none; opacity:0; background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(224,204,255,.9),rgba(155,111,224,.08)); filter:drop-shadow(0 0 5px rgba(188,145,255,.8)); transform:rotate(8deg); animation:vishnuStarFall var(--fall) linear infinite; }
+.vishnu-falling-star::after { content:""; position:absolute; top:0; left:-1px; width:4px; height:4px; border-radius:50%; background:#fff; box-shadow:0 0 8px 2px rgba(218,191,255,.9); }
+@keyframes vishnuStarFall { 0%{transform:translate3d(0,-12vh,0) rotate(8deg);opacity:0} 10%{opacity:.9} 85%{opacity:.65} 100%{transform:translate3d(var(--travel),120vh,0) rotate(8deg);opacity:0} }
+.vishnu-energy { position:absolute; width:clamp(180px,30vw,440px); height:clamp(180px,30vw,440px); border-radius:50%; pointer-events:none; opacity:.18; filter:blur(34px); mix-blend-mode:screen; background:radial-gradient(circle,rgba(135,76,212,.42) 0%,rgba(90,47,155,.18) 38%,transparent 72%); animation:vishnuEnergyFlow var(--flow) ease-in-out infinite alternate; }
+.vishnu-energy.violet { background:radial-gradient(circle,rgba(178,108,255,.34) 0%,rgba(94,49,164,.16) 42%,transparent 72%); }
+@keyframes vishnuEnergyFlow { from{transform:translate3d(-5vw,-2vh,0) scale(.82)} to{transform:translate3d(6vw,4vh,0) scale(1.22)} }
+
+
+
+/* KRISHNA: golden divine energy, rotating Sudarshan Chakra, falling particles */
+#krishnaPage { background-color:#160d03!important; background-image:radial-gradient(ellipse at 50% 18%,rgba(255,210,80,.28),transparent 34%),radial-gradient(ellipse at 15% 78%,rgba(194,111,18,.20),transparent 42%),radial-gradient(ellipse at 88% 62%,rgba(255,174,35,.16),transparent 38%),linear-gradient(155deg,#090704 0%,#332006 48%,#090704 100%)!important; }
+#krishnaPage::before { opacity:.65!important; background-image:radial-gradient(1.5px 1.5px at 16% 20%,rgba(255,238,180,.9) 98%,transparent),radial-gradient(1px 1px at 76% 36%,rgba(255,220,130,.8) 98%,transparent),radial-gradient(2px 2px at 48% 78%,rgba(255,190,70,.7) 98%,transparent),radial-gradient(ellipse at 50% 50%,rgba(255,180,40,.13),transparent 58%)!important; background-size:300px 270px,390px 340px,440px 380px,100% 100%!important; animation:krishnaGoldDrift 34s linear infinite!important; }
+#krishnaPage::after { background:radial-gradient(ellipse at 50% 50%,rgba(255,194,65,.10),transparent 58%),linear-gradient(115deg,transparent,rgba(255,221,145,.08),transparent)!important; animation:krishnaGoldBreath 8s ease-in-out infinite alternate!important; }
+@keyframes krishnaGoldDrift { from{transform:translate3d(-2%,0,0)} to{transform:translate3d(2%,2%,0)} }
+@keyframes krishnaGoldBreath { from{opacity:.25;transform:scale(.96)} to{opacity:.85;transform:scale(1.08)} }
+.krishna-gold-star { position:absolute; top:-22px; width:3px; height:3px; border-radius:50%; background:#ffe7a0; box-shadow:0 0 7px 2px rgba(255,198,67,.9),0 0 18px rgba(255,165,35,.6); animation:krishnaStarFall linear infinite; }
+@keyframes krishnaStarFall { 0%{transform:translate3d(0,-5vh,0) scale(.7);opacity:0} 12%{opacity:1} 100%{transform:translate3d(var(--sway),115vh,0) scale(1.15);opacity:0} }
+.krishna-sudarshan { position:absolute; width:clamp(88px,13vw,150px); height:clamp(88px,13vw,150px); top:13%; right:8%; border-radius:50%; z-index:1; opacity:.58; background:repeating-conic-gradient(from 0deg,rgba(255,239,177,.98) 0deg 2deg,rgba(255,170,35,.24) 2deg 9deg,transparent 9deg 15deg); filter:drop-shadow(0 0 10px #ffbd45) drop-shadow(0 0 28px rgba(255,164,30,.75)); animation:sudarshanRotate 18s linear infinite; }
+.krishna-sudarshan::before { content:""; position:absolute; inset:17%; border:3px solid rgba(255,225,151,.95); border-radius:50%; box-shadow:inset 0 0 15px rgba(255,183,50,.7),0 0 12px rgba(255,193,70,.9); }
+.krishna-sudarshan::after { content:""; position:absolute; inset:38%; border-radius:50%; background:radial-gradient(circle,#fff5c7 0 18%,#eaa52b 40%,rgba(255,174,35,.2) 72%,transparent 74%); box-shadow:0 0 18px 7px rgba(255,187,57,.7); }
+@keyframes sudarshanRotate { to{transform:rotate(360deg)} }
+
+/* RAM: celebratory golden firework-like light blooms (purely visual) */
+#ramPage { background-image:radial-gradient(ellipse at 50% 12%,rgba(255,220,150,.26),transparent 38%),radial-gradient(ellipse at 15% 78%,rgba(174,78,25,.2),transparent 42%),linear-gradient(155deg,#100805 0%,#4b210c 50%,#100807 100%)!important; }
+.ram-firework { position:absolute; width:5px; height:5px; border-radius:50%; z-index:1; pointer-events:none; opacity:0; background:radial-gradient(circle,#fff9d8 0 12%,#ffd36c 28%,rgba(255,164,45,.3) 58%,transparent 72%); box-shadow:0 0 8px 3px rgba(255,205,99,.8),0 0 28px 8px rgba(255,144,42,.4); animation:ramFireworkBloom 4.8s ease-out infinite; }
+.ram-firework::before { content:""; position:absolute; inset:-44px; border-radius:50%; background:repeating-conic-gradient(from 0deg,rgba(255,226,151,0) 0deg 7deg,rgba(255,214,126,.9) 8deg 9deg,rgba(255,214,126,0) 10deg 18deg); -webkit-mask:radial-gradient(circle,transparent 0 17%,#000 19% 22%,transparent 25% 100%); mask:radial-gradient(circle,transparent 0 17%,#000 19% 22%,transparent 25% 100%); }
+@keyframes ramFireworkBloom { 0%,12%{transform:scale(.12);opacity:0} 22%{opacity:.95} 58%{transform:scale(1.45);opacity:.72} 100%{transform:scale(2.1);opacity:0} }
+
+
+
+/* SANKATMOCHAN HANUMAN — warm, continuously moving saffron-gold atmosphere */
+#hanumanPage { position:relative; min-height:100vh; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 50% 8%,rgba(255,176,64,.26),transparent 42%),
+  radial-gradient(ellipse at 80% 85%,rgba(155,48,12,.28),transparent 45%),
+  linear-gradient(145deg,#160807 0%,#4a1608 42%,#1d0908 100%); }
+#hanumanPage::before { content:""; position:absolute; inset:-25%; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse at 25% 35%,rgba(255,146,38,.16),transparent 28%),
+  radial-gradient(ellipse at 72% 62%,rgba(255,205,104,.13),transparent 30%);
+  animation:hanumanAura 18s ease-in-out infinite alternate; }
+#hanumanPage > nav,#hanumanPage .hanuman-content,#hanumanPage .hanuman-menu,#hanumanPage .shiv-panel { position:relative; z-index:2; }
+#hanumanPage .hanuman-content { text-align:center; padding:42px 20px 24px; }
+#hanumanPage .hanuman-content h1 { color:#ffd27b; text-shadow:0 0 18px rgba(255,142,30,.65); letter-spacing:3px; }
+#hanumanPage .hanuman-content h2 { color:#ffe7b5; }
+#hanumanPage .hanuman-symbol { font-size:clamp(42px,7vw,76px); color:#ffd27b; text-shadow:0 0 24px #d66a18; animation:hanumanPulse 4s ease-in-out infinite; }
+#hanumanPage .hanuman-sub { color:#ffe5bf; font-size:18px; line-height:1.8; }
+#hanumanPage .hanuman-menu { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; width:min(900px,90%); margin:25px auto 55px; }
+#hanumanPage .hanuman-menu .shiv-menu-button { width:100%; }
+.hanuman-atmosphere { background:rgba(255,190,93,.95); box-shadow:0 0 9px 2px rgba(255,145,38,.5),0 0 22px rgba(255,111,24,.25); }
+@keyframes hanumanAura { from{transform:translate(-2%,1%) scale(.98);opacity:.55} to{transform:translate(2%,-1%) scale(1.08);opacity:1} }
+@keyframes hanumanPulse { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #b85a16)} 50%{transform:scale(1.06);filter:drop-shadow(0 0 25px #ffb347)} }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- HOME INTERFACE -->
+
+<section id="home">
+
+    <div class="container">
+
+        <div class="om">ॐ</div>
+
+        <h1>SANATANVERSE</h1>
+
+        <div class="line"></div>
+
+        <p>THE ETERNAL UNIVERSE</p>
+
+        <button onclick="enterWebsite()">
+            ENTER SANATANVERSE ✦
+        </button>
+
+        <div class="subtitle">
+            EXPLORE THE DIVINE WISDOM OF SANATAN DHARMA
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD INTERFACE -->
+
+<section id="dashboard">
+
+    <nav>
+        <div class="logo">ॐ SANATANVERSE</div>
+        <button onclick="goHome()">HOME</button>
+    </nav>
+
+    <div class="section-heading">
+        <h2>EXPLORE THE DIVINE</h2>
+        <p>Discover the eternal powers of Sanatan Dharma</p>
+    </div>
+
+    <div class="section-buttons">
+
+        <div class="divine-card" onclick="openShiv()">
+            <div class="symbol">🔱</div>
+            <h3>SHIV</h3>
+            <p>DESTROYER OF WORLDS</p>
+        </div>
+
+        <div class="divine-card" onclick="openVishnu()">
+            <div class="symbol">🪷</div>
+            <h3>VISHNU</h3>
+            <p>THE PRESERVER</p>
+        </div>
+
+        <div class="divine-card" onclick="openRadha()">
+            <div class="symbol">🌸</div>
+            <h3>SHREE RADHA</h3>
+            <p>THE ETERNAL DIVINE LOVE</p>
+        </div>
+
+        <div class="divine-card" onclick="openKrishna()">
+            <div class="symbol">🦚</div>
+            <h3>KRISHNA</h3>
+            <p>THE DIVINE ONE</p>
+        </div>
+
+        <div class="divine-card" onclick="openRam()">
+            <div class="symbol">🏹</div>
+            <h3>SHRI RAM</h3>
+            <p>THE IDEAL KING</p>
+        </div>
+
+        <div class="divine-card" onclick="openHanuman()">
+            <div class="symbol">🚩</div>
+            <h3>SANKATMOCHAN HANUMAN</h3>
+            <p>THE DIVINE DEVOTEE OF SHRI RAM</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SHIV INTERFACE -->
+
+<section id="shivPage">
+  <div class="divine-scene" aria-hidden="true" data-scene="shivPage"></div>
+
+    <nav>
+        <div class="logo">🔱 MAHADEV</div>
+        <button onclick="backToDashboard()">BACK</button>
+    </nav>
+
+    <div class="shiv-content">
+      <div class="shiv-symbol">ॐ</div>
+      <h1>MAHADEV</h1>
+      <h2>🔱 THE DIVINE PRESENCE OF LORD SHIVA 🔱</h2>
+  
+    <div id="shivMenu">
+      <div class="shiv-menu-intro">अपनी पसंद का पाठ चुनें — हर अनुभाग में उसका हिंदी अर्थ भी दिया गया है।</div>
+      <div class="shiv-menu">
+        <button class="shiv-menu-button" onclick="openShivPanel('aartiPanel')"><span>🪔</span>शिव आरती</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('panchaksharPanel')"><span>🔱</span>पंचाक्षर मंत्र</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('mahamrityunjayaPanel')"><span>🕉️</span>महामृत्युंजय मंत्र</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('tandavPanel')"><span>⚡</span>शिव ताण्डव स्तोत्र</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('stutiPanel')"><span>🌺</span>शिव स्तुति — रुद्राष्टकम्</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('mahimnaPanel')"><span>🙏</span>शिव महिम्न स्तोत्र</button>
+        <button class="shiv-menu-button" onclick="openShivPanel('vandanaPanel')"><span>🌼</span>कर्पूरगौरं शिव वंदना</button>
+      </div>
+    </div>
+
+      <div id="aartiPanel" class="shiv-panel"><!-- AARTI -->
+
+            <div class="aarti-box">
+
+                <h2>🪔 ॐ जय शिव ओंकारा 🪔</h2>
+
+                <div class="aarti-text">
+
+                    ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।<br>
+                    ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥<br><br>
+
+                    एकानन चतुरानन पंचानन राजे।<br>
+                    हंसासन गरुड़ासन वृषवाहन साजे॥<br><br>
+
+                    दो भुज चार चतुर्भुज दस भुज ते सोहे।<br>
+                    तीनों रूप निरखता त्रिभुवन जन मोहे॥<br><br>
+
+                    अक्षमाला वनमाला मुण्डमाला धारी।<br>
+                    त्रिपुरारी कंसारी कर माला धारी॥<br><br>
+
+                    श्वेताम्बर पीताम्बर बाघम्बर अंगे।<br>
+                    सनकादिक ब्रह्मादिक भूतादिक संगे॥<br><br>
+
+                    कर मध्ये कमण्डलु चक्र त्रिशूल धर्ता।<br>
+                    जगकर्ता जगहर्ता जगपालनकर्ता॥<br><br>
+
+                    ब्रह्मा विष्णु सदाशिव जानत अविवेका।<br>
+                    प्रणवाक्षर के मध्य ये तीनों एका॥<br><br>
+
+                    त्रिगुण स्वामी की आरति जो कोई नर गावे।<br>
+                    कहते शिवानंद स्वामी मनवांछित फल पावे॥
+
+                </div>
+
+            </div>
+
+
+            <!-- AARTI MEANING -->
+
+            <div class="aarti-box">
+
+                <h2>📖 शिव आरती का सरल हिंदी अर्थ</h2>
+
+                <div class="meaning-text">
+
+                    <h3>1. ॐ जय शिव ओंकारा</h3>
+
+                    भगवान शिव को प्रणाम किया गया है।
+                    वे ब्रह्मा और विष्णु के साथ परम दिव्य सत्ता के रूप में पूजनीय हैं।
+
+                    <h3>2. एकानन चतुरानन पंचानन राजे</h3>
+
+                    भगवान के अनेक दिव्य रूपों का वर्णन किया गया है।
+                    वे अलग-अलग रूपों में सृष्टि में अपनी शक्ति प्रकट करते हैं।
+
+                    <h3>3. दो भुज चार चतुर्भुज दस भुज ते सोहे</h3>
+
+                    भगवान विभिन्न रूपों में अनेक भुजाओं के साथ दिखाई देते हैं।
+                    उनके प्रत्येक रूप में दिव्यता और शक्ति है।
+
+                    <h3>4. अक्षमाला वनमाला मुण्डमाला धारी</h3>
+
+                    भगवान शिव की विभिन्न मालाओं और उनके वैराग्यपूर्ण स्वरूप का वर्णन है।
+
+                    <h3>5. श्वेताम्बर पीताम्बर बाघम्बर अंगे</h3>
+
+                    भगवान के विभिन्न दिव्य वस्त्रों और उनके साथ रहने वाले गणों का वर्णन किया गया है।
+
+                    <h3>6. कर मध्ये कमण्डलु चक्र त्रिशूल धर्ता</h3>
+
+                    भगवान के हाथों में धारण किए गए दिव्य प्रतीकों का वर्णन है।
+                    वे सृष्टि के रचयिता, पालनकर्ता और परिवर्तन के अधिपति हैं।
+
+                    <h3>7. ब्रह्मा विष्णु सदाशिव</h3>
+
+                    यह पद ब्रह्मा, विष्णु और शिव की एक परम दिव्य सत्ता से जुड़ी एकता को दर्शाता है।
+
+                    <h3>8. त्रिगुण स्वामी की आरती</h3>
+
+                    जो व्यक्ति श्रद्धा से भगवान की आरती करता है,
+                    उसे भगवान की कृपा और आध्यात्मिक शांति प्राप्त हो।
+
+                </div>
+
+            </div><div class="content-card"><h2>📖 शिव आरती का सार</h2><div class="meaning">इस आरती में शिव के अनेक दिव्य रूपों, उनके प्रतीकों और सृष्टि के कल्याणकारी स्वरूप का गुणगान है। भक्त श्रद्धा से आरती करके शिव की कृपा और शांति की प्रार्थना करता है।</div></div><button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+      <div id="panchaksharPanel" class="shiv-panel">
+    <div class="content-card"><h2>🔱 श्री शिव पंचाक्षर मंत्र 🔱</h2>
+    <div class="sacred-text">ॐ नमः शिवाय ॥</div>
+    <div class="meaning"><h3>सरल हिंदी अर्थ</h3>मैं भगवान शिव को नमन करता हूँ। यह मंत्र श्रद्धा, समर्पण और शिव-तत्त्व के स्मरण का प्रतीक है।</div></div>
+    <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+      <div id="mahamrityunjayaPanel" class="shiv-panel">
+    <div class="content-card"><h2>🕉️ श्री महामृत्युंजय मंत्र 🕉️</h2>
+    <div class="sacred-text">ॐ त्र्यम्बकं यजामहे<br>सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्<br>मृत्योर्मुक्षीय मामृतात् ॥</div>
+    <div class="meaning"><h3>सरल हिंदी अर्थ</h3>हम तीन नेत्रों वाले भगवान शिव की उपासना करते हैं, जो जीवन का पोषण करने वाले हैं। जैसे पका हुआ फल सहज ही बेल के बंधन से अलग हो जाता है, वैसे ही हमें भय, अज्ञान और सांसारिक बंधनों से मुक्त कर कल्याण के मार्ग पर ले चलें।</div></div>
+    <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+      <div id="tandavPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>⚡ श्री रावणकृत शिव ताण्डव स्तोत्रम् ⚡</h2>
+      <div class="sacred-text">॥ श्रीगणेशाय नमः ॥
+
+                <br><br>
+
+                जटाटवीगलज्जलप्रवाहपावितस्थले<br>
+                गलेऽवलम्ब्य लम्बितां भुजङ्गतुङ्गमालिकाम् ।<br>
+                डमड्डमड्डमड्डमन्निनादवड्डमर्वयं<br>
+                चकार चण्डताण्डवं तनोतु नः शिवः शिवम् ॥ १॥
+
+                <br><br>
+
+                जटाकटाहसम्भ्रमभ्रमन्निलिम्पनिर्झरी-<br>
+                विलोलवीचिवल्लरीविराजमानमूर्धनि ।<br>
+                धगद्धगद्धगज्ज्वलल्ललाटपट्टपावके<br>
+                किशोरचन्द्रशेखरे रतिः प्रतिक्षणं मम ॥ २॥
+
+                <br><br>
+
+                धराधरेन्द्रनन्दिनीविलासबन्धुबन्धुर-<br>
+                स्फुरद्दिगन्तसन्ततिप्रमोदमानमानसे ।<br>
+                कृपाकटाक्षधोरणीनिरुद्धदुर्धरापदि<br>
+                क्वचिद्दिगम्बरे मनो विनोदमेतु वस्तुनि ॥ ३॥
+
+                <br><br>
+
+                जटाभुजङ्गपिङ्गलस्फुरत्फणामणिप्रभा-<br>
+                कदम्बकुङ्कुमद्रवप्रलिप्तदिग्वधूमुखे ।<br>
+                मदान्धसिन्धुरस्फुरत्त्वगुत्तरीयमेदुरे<br>
+                मनो विनोदमद्भुतं बिभर्तु भूतभर्तरि ॥ ४॥
+
+                <br><br>
+
+                सहस्रलोचनप्रभृत्यशेषलेखशेखर-<br>
+                प्रसूनधूलिधोरणीविधूसराङ्घ्रिपीठभूः ।<br>
+                भुजङ्गराजमालया निबद्धजाटजूटकः<br>
+                श्रियै चिराय जायतां चकोरबन्धुशेखरः ॥ ५॥
+
+                <br><br>
+
+                ललाटचत्वरज्वलद्धनञ्जयस्फुलिङ्गभा-<br>
+                निपीतपञ्चसायकं नमन्निलिम्पनायकम् ।<br>
+                सुधामयूखलेखया विराजमानशेखरं<br>
+                महाकपालि सम्पदे शिरोजटालमस्तु नः ॥ ६॥
+
+                <br><br>
+
+                करालभालपट्टिकाधगद्धगद्धगज्ज्वल-<br>
+                द्धनञ्जयाहुतीकृतप्रचण्डपञ्चसायके ।<br>
+                धराधरेन्द्रनन्दिनीकुचाग्रचित्रपत्रक-<br>
+                प्रकल्पनैकशिल्पिनि त्रिलोचने रतिर्मम ॥ ७॥
+
+                <br><br>
+
+                नवीनमेघमण्डलीनिरुद्धदुर्धरस्फुरत्-<br>
+                कुहूनिशीथिनीतमःप्रबन्धबद्धकन्धरः ।<br>
+                निलिम्पनिर्झरीधरस्तनोतु कृत्तिसिन्धुरः<br>
+                कलानिधानबन्धुरः श्रियं जगद्धुरन्धरः ॥ ८॥
+
+                <br><br>
+
+                प्रफुल्लनीलपङ्कजप्रपञ्चकालिमप्रभा-<br>
+                वलम्बिकण्ठकन्दलीरुचिप्रबद्धकन्धरम् ।<br>
+                स्मरच्छिदं पुरच्छिदं भवच्छिदं मखच्छिदं<br>
+                गजच्छिदान्धकच्छिदं तमन्तकच्छिदं भजे ॥ ९॥
+
+                <br><br>
+
+                अखर्वसर्वमङ्गलाकलाकदम्बमञ्जरी-<br>
+                रसप्रवाहमाधुरीविजृम्भणामधुव्रतम् ।<br>
+                स्मरान्तकं पुरान्तकं भवान्तकं मखान्तकं<br>
+                गजान्तकान्धकान्तकं तमन्तकान्तकं भजे ॥ १०॥
+
+                <br><br>
+
+                जयत्वदभ्रविभ्रमभ्रमद्भुजङ्गमश्वस-<br>
+                द्विनिर्गमत्क्रमस्फुरत्करालभालहव्यवाट् ।<br>
+                धिमिद्धिमिद्धिमिध्वनन्मृदङ्गतुङ्गमङ्गल-<br>
+                ध्वनिक्रमप्रवर्तितप्रचण्डताण्डवः शिवः ॥ ११॥
+
+                <br><br>
+
+                दृषद्विचित्रतल्पयोर्भुजङ्गमौक्तिकस्रजोर्-<br>
+                गरिष्ठरत्नलोष्ठयोः सुहृद्विपक्षपक्षयोः ।<br>
+                तृणारविन्दचक्षुषोः प्रजामहीमहेन्द्रयोः<br>
+                समप्रवृत्तिकः कदा सदाशिवं भजाम्यहम् ॥ १२॥
+
+                <br><br>
+
+                कदा निलिम्पनिर्झरीनिकुञ्जकोटरे वसन्<br>
+                विमुक्तदुर्मतिः सदा शिरःस्थमञ्जलिं वहन् ।<br>
+                विलोललोचनो ललामभाललग्नकः<br>
+                शिवेति मन्त्रमुच्चरन् कदा सुखी भवाम्यहम् ॥ १३॥
+
+                <br><br>
+
+                इमं हि नित्यमेवमुक्तमुत्तमोत्तमं स्तवं<br>
+                पठन्स्मरन्ब्रुवन्नरो विशुद्धिमेति सन्ततम् ।<br>
+                हरे गुरौ सुभक्तिमाशु याति नान्यथा गतिं<br>
+                विमोहनं हि देहिनां सुशङ्करस्य चिन्तनम् ॥ १४॥
+
+                <br><br>
+
+                पूजावसानसमये दशवक्त्रगीतं<br>
+                यः शम्भुपूजनपरं पठति प्रदोषे ।<br>
+                तस्य स्थिरां रथगजेन्द्रतुरङ्गयुक्तां<br>
+                लक्ष्मीं सदैव सुमुखीं प्रददाति शम्भुः ॥ १५॥
+
+                <br><br>
+
+                ॥ इति श्रीरावणकृतं शिवताण्डवस्तोत्रं सम्पूर्णम् ॥</div>
+      <div class="note">॥ इति श्रीरावणकृतं शिवताण्डवस्तोत्रं सम्पूर्णम् ॥</div>
+    </div>
+    <div class="content-card">
+      <h2>📖 शिव ताण्डव स्तोत्र — हिंदी उच्चारण-सहायता</h2>
+      <p class="meaning">संस्कृत और हिंदी दोनों देवनागरी लिपि में लिखे जाते हैं। इसलिए ऊपर दिया गया मूल पाठ ही देवनागरी में पढ़ा जा सकता है। कठिन संयुक्ताक्षरों को धीरे-धीरे पढ़ें।</p>
+    </div>
+    <div class="content-card">
+      <h2>🌺 शिव ताण्डव स्तोत्र — श्लोकवार हिंदी अर्थ</h2>
+      <div class="meaning"><h3>श्लोक 1 का सरल अर्थ</h3><p>शिव की जटाओं से बहती गंगा उनके मस्तक को पवित्र करती है। गले में सर्पमाला धारण कर वे डमरू की ध्वनि के साथ प्रचण्ड ताण्डव करते हैं।</p><h3>श्लोक 2 का सरल अर्थ</h3><p>शिव की जटाओं में गंगा की लहरें शोभा पाती हैं और उनके ललाट की अग्नि तेजस्वी है। चन्द्रमा से सुशोभित शिव में भक्त का मन लगा रहे।</p><h3>श्लोक 3 का सरल अर्थ</h3><p>पार्वती के साथ शिव का दिव्य संबंध और उनकी कृपादृष्टि भक्त के संकट दूर करती है।</p><h3>श्लोक 4 का सरल अर्थ</h3><p>शिव की जटाओं में सर्पमणि की आभा और उनके अद्भुत, वैराग्यपूर्ण स्वरूप का वर्णन है।</p><h3>श्लोक 5 का सरल अर्थ</h3><p>देवताओं के मुकुटों के पुष्पों की धूल शिव के चरणों पर पड़ती है। चन्द्रशेखर शिव सदा कल्याण प्रदान करें।</p><h3>श्लोक 6 का सरल अर्थ</h3><p>शिव के ललाट की अग्नि कामदेव के अहंकार का नाश करती है। चन्द्रमा से सुशोभित उनकी जटाएँ हमारा कल्याण करें।</p><h3>श्लोक 7 का सरल अर्थ</h3><p>तीसरे नेत्र वाले शिव ने कामदेव का दमन किया और पार्वती के साथ दिव्य लीला करते हैं। भक्त उनके प्रति प्रेम व्यक्त करता है।</p><h3>श्लोक 8 का सरल अर्थ</h3><p>शिव का नीलकण्ठ रूप और उनकी जटाओं में गंगा का निवास संसार का भार सँभालने वाले उनके स्वरूप को दर्शाता है।</p><h3>श्लोक 9 का सरल अर्थ</h3><p>शिव कामदेव, त्रिपुर, संसार के बंधन और अज्ञान का नाश करने वाले हैं। भक्त ऐसे कल्याणकारी शिव की वंदना करता है।</p><h3>श्लोक 10 का सरल अर्थ</h3><p>शिव अनेक दुष्ट शक्तियों और अहंकार का अंत कर धर्म तथा कल्याण की रक्षा करते हैं।</p><h3>श्लोक 11 का सरल अर्थ</h3><p>सर्पों की गति और मृदंग की ध्वनि के साथ शिव का ताण्डव सम्पूर्ण सृष्टि में दिव्य ऊर्जा का संचार करता है।</p><h3>श्लोक 12 का सरल अर्थ</h3><p>शिव के लिए मिट्टी-पत्थर, मित्र-शत्रु और मान-अपमान समान हैं। यह श्लोक समभाव और वैराग्य की भावना सिखाता है।</p><h3>श्लोक 13 का सरल अर्थ</h3><p>भक्त शिव का नाम जपते हुए पवित्र वातावरण में एकाग्र होकर रहने और आंतरिक शांति पाने की इच्छा व्यक्त करता है।</p><h3>श्लोक 14 का सरल अर्थ</h3><p>जो श्रद्धा से इस उत्तम स्तोत्र का पाठ और स्मरण करता है, उसका मन शुद्ध होता है और शिवभक्ति दृढ़ होती है।</p><h3>श्लोक 15 का सरल अर्थ</h3><p>स्तोत्र के अंतिम श्लोक में प्रदोषकाल में शिवपूजन के साथ इसका पाठ करने की परंपरा और शिवकृपा की प्रार्थना का वर्णन है।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+      <div id="stutiPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>🌺 श्री रुद्राष्टकम् — शिव स्तुति 🌺</h2>
+      <div class="sacred-text">नमामीशमीशान निर्वाणरूपं<br>विभुं व्यापकं ब्रह्मवेदस्वरूपम् ।<br>निजं निर्गुणं निर्विकल्पं निरीहं<br>चिदाकाशमाकाशवासं भजेऽहम् ॥ १ ॥<br><br>निराकारमोङ्कारमूलं तुरीयं<br>गिरा ज्ञान गोतीतमीशं गिरीशम् ।<br>करालं महाकालकालं कृपालं<br>गुणागारसंसारपारं नतोऽहम् ॥ २ ॥<br><br>तुषाराद्रिसंकाशगौरं गभीरं<br>मनोभूतकोटिप्रभाश्री शरीरम् ।<br>स्फुरन्मौलिकल्लोलिनी चारुगङ्गा<br>लसद्भालबालेन्दु कण्ठे भुजङ्गा ॥ ३ ॥<br><br>चलत्कुण्डलं भ्रूसुनेत्रं विशालं<br>प्रसन्नाननं नीलकण्ठं दयालुम् ।<br>मृगाधीशचर्माम्बरं मुण्डमालं<br>प्रियं शङ्करं सर्वनाथं भजामि ॥ ४ ॥<br><br>प्रचण्डं प्रकृष्टं प्रगल्भं परेशं<br>अखण्डं अजं भानुकोटिप्रकाशम् ।<br>त्रयःशूलनिर्मूलनं शूलपाणिं<br>भजेऽहं भवानीपतिं भावगम्यम् ॥ ५ ॥<br><br>कलातीतकल्याणकल्पान्तकारी<br>सदा सज्जनानन्ददाता पुरारी ।<br>चिदानन्दसन्दोह मोहापहारी<br>प्रसीद प्रसीद प्रभो मन्मथारी ॥ ६ ॥<br><br>न यावदुमानाथपादारविन्दं<br>भजन्तीह लोके परे वा नराणाम् ।<br>न तावत्सुखं शान्ति सन्तापनाशं<br>प्रसीद प्रभो सर्वभूताधिवासम् ॥ ७ ॥<br><br>न जानामि योगं जपं नैव पूजां<br>नतोऽहं सदा सर्वदा शम्भु तुभ्यम् ।<br>जराजन्मदुःखौघ तातप्यमानं<br>प्रभो पाहि आपन्नमामीश शम्भो ॥ ८ ॥</div>
+      <div class="note">॥ इति श्रीगोस्वामितुलसीदासकृतं रुद्राष्टकम् ॥</div>
+    </div>
+    <div class="content-card">
+      <h2>📖 शिव स्तुति — श्लोकवार हिंदी अर्थ</h2>
+      <div class="meaning"><h3>श्लोक 1 का अर्थ</h3><p>मैं निर्वाणस्वरूप, सर्वव्यापक, निराकार, निर्गुण और ब्रह्मस्वरूप ईशान शिव को प्रणाम करता हूँ।</p><h3>श्लोक 2 का अर्थ</h3><p>शिव ओंकार के मूल, इन्द्रियों और वाणी से परे, महाकाल के भी काल तथा करुणामय हैं।</p><h3>श्लोक 3 का अर्थ</h3><p>भगवान हिमालय जैसे गौरवर्ण, गंभीर और तेजस्वी हैं। उनकी जटाओं में गंगा, मस्तक पर चन्द्रमा और कण्ठ में सर्प सुशोभित है।</p><h3>श्लोक 4 का अर्थ</h3><p>उनके कानों में कुण्डल, विशाल नेत्र, प्रसन्न मुख और नीलकण्ठ स्वरूप है। वे दयालु शंकर हैं।</p><h3>श्लोक 5 का अर्थ</h3><p>वे परम शक्तिशाली, अनादि, प्रकाशस्वरूप और त्रिशूलधारी हैं। मैं भवानीपति शिव की वंदना करता हूँ।</p><h3>श्लोक 6 का अर्थ</h3><p>वे कलाओं से परे, कल्याणकारी, सज्जनों को आनंद देने वाले और मोह का नाश करने वाले हैं।</p><h3>श्लोक 7 का अर्थ</h3><p>शिव के चरणों की भक्ति से शांति और दुःखों से मुक्ति का मार्ग मिलता है। कवि प्रभु से कृपा की प्रार्थना करता है।</p><h3>श्लोक 8 का अर्थ</h3><p>भक्त कहता है कि उसे पूजा-पद्धति का ज्ञान नहीं; वह विनम्र होकर शिव से अपनी रक्षा और कृपा की प्रार्थना करता है।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+      <div id="mahimnaPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>🙏 श्री पुष्पदन्तविरचित शिवमहिम्नः स्तोत्रम् 🙏</h2>
+      <div class="sacred-text">महिम्नः पारं ते परमविदुषो यद्यसदृशी<br>स्तुतिर्ब्रह्मादीनामपि तदवसन्नास्त्वयि गिरः ।<br>अथाऽवाच्यः सर्वः स्वमतिपरिणामावधि गृणन्<br>ममाप्येष स्तोत्रे हर निरपवादः परिकरः ॥ १ ॥<br><br>अतीतः पन्थानं तव च महिमा वाङ्मनसयो-<br>-रतद्व्यावृत्त्या यं चकितमभिधत्ते श्रुतिरपि ।<br>स कस्य स्तोतव्यः कतिविधगुणः कस्य विषयः<br>पदे त्वर्वाचीने पतति न मनः कस्य न वचः ॥ २ ॥<br><br>मधुस्फीता वाचः परमममृतं निर्मितवत-<br>-स्तव ब्रह्मन् किं वागपि सुरगुरोर्विस्मयपदम् ।<br>मम त्वेतां वाणीं गुणकथनपुण्येन भवतः<br>पुनामीत्यर्थेऽस्मिन् पुरमथन बुद्धिर्व्यवसिता ॥ ३ ॥<br><br>तवैश्वर्यं यत्तज्जगदुदयरक्षाप्रलयकृत्<br>त्रयीवस्तुव्यस्तं तिसृषु गुणभिन्नासु तनुषु ।<br>अभव्यानामस्मिन् वरद रमणीयामरमणीं<br>विहन्तुं व्याक्रोशीं विदधत इहैके जडधियः ॥ ४ ॥<br><br>किमीहः किं कायः स खलु किमुपायस्त्रिभुवनं<br>किमाधारो धाता सृजति किमुपादान इति च ।<br>अतर्क्यैश्वर्ये त्वय्यनवसरदुःस्थो हतधियः<br>कुतर्कोऽयं कांश्चिन्मुखरयति मोहाय जगतः ॥ ५ ॥<br><br>अजन्मानो लोकाः किमवयववन्तोऽपि जगता-<br>-मधिष्ठातारं किं भवविधिरनादृत्य भवति ।<br>अनीशो वा कुर्याद्भुवनजनने कः परिकरो<br>यतो मन्दास्त्वां प्रत्यमरवर संशेरत इमे ॥ ६ ॥<br><br>त्रयी साङ्ख्यं योगः पशुपतिमतं वैष्णवमिति<br>प्रभिन्ने प्रस्थाने परमिदमदः पथ्यमिति च ।<br>रुचीनां वैचित्र्यादृजुकुटिल नानापथजुषां<br>नृणामेको गम्यस्त्वमसि पयसामर्णव इव ॥ ७ ॥<br><br>महोक्षः खट्वाङ्गं परशुरजिनं भस्म फणिनः<br>कपालं चेतीयत्तव वरद तन्त्रोपकरणम् ।<br>सुरास्तां तामृद्धिं दधति तु भवद्भ्रूप्रणिहितां<br>न हि स्वात्मारामं विषयमृगतृष्णा भ्रमयति ॥ ८ ॥<br><br>ध्रुवं कश्चित् सर्वं सकलमपरस्त्वध्रुवमिदं<br>परो ध्रौव्याध्रौव्ये जगति गदति व्यस्तविषये ।<br>समस्तेऽप्येतस्मिन् पुरमथन तैर्विस्मित इव<br>स्तुवञ्जिह्रेमि त्वां न खलु ननु धृष्टा मुखरता ॥ ९ ॥<br><br>तवैश्वर्यं यत्नाद्यदुपरि विरिञ्चिर्हरिरधः<br>परिच्छेत्तुं यातावनलमनलस्कन्धवपुषः ।<br>ततो भक्तिश्रद्धाभरगुरुगृणद्भ्यां गिरिश यत्<br>स्वयं तस्थे ताभ्यां तव किमनुवृत्तिर्न फलति ॥ १० ॥<br><br>अयत्नादापाद्य त्रिभुवनमवैरव्यतिकरं<br>दशास्यो यद्बाहूनभृत रणकण्डूपरवशान् ।<br>शिरःपद्मश्रेणीरचितचरणाम्भोरुहबलेः<br>स्थिरायास्त्वद्भक्तेस्त्रिपुरहर विस्फूर्जितमिदम् ॥ ११ ॥<br><br>अमुष्य त्वत्सेवासमधिगतसारं भुजवनं<br>बलात् कैलासेऽपि त्वदधिवसतौ विक्रमयतः ।<br>अलभ्या पातालेऽप्यलसचलिताङ्गुष्ठशिरसि<br>प्रतिष्ठा त्वय्यासीद्ध्रुवमुपचितो मुह्यति खलः ॥ १२ ॥<br><br>यदृद्धिं सुत्राम्णो वरद परमोच्चैरपि सती-<br>-मधश्चक्रे बाणः परिजनविधेयत्रिभुवनः ।<br>न तच्चित्रं तस्मिन् वरिवसितरि त्वच्चरणयो-<br>-र्न कस्याप्युन्नत्यै भवति शिरसस्त्वय्यवनतिः ॥ १३ ॥<br><br>अकाण्डब्रह्माण्डक्षयचकितदेवासुरकृपा-<br>-विधेयस्यासीद्यस्त्रिनयनविषं संहृतवतः ।<br>स कल्माषः कण्ठे तव न कुरुते न श्रियमहो<br>विकारोऽपि श्लाघ्यो भुवनभयभङ्गव्यसनिनः ॥ १४ ॥<br><br>असिद्धार्था नैव क्वचिदपि सदेवासुरनरे<br>निवर्तन्ते नित्यं जगति जयिनो यस्य विशिखाः ।<br>स पश्यन्नीश त्वामितरसुरसाधारणमभूत्<br>स्मरः स्मर्तव्यात्मा न हि वशिषु पथ्यः परिभवः ॥ १५ ॥<br><br>मही पादाघाताद्व्रजति सहसा संशयपदं<br>पदं विष्णोर्भ्राम्यद्भुजपरिघरुग्णग्रहगणम् ।<br>मुहुर्द्यौर्दौस्थ्यं यात्यनिभृतजटाताडिततटा<br>जगद्रक्षायै त्वं नटसि ननु वामैव विभुता ॥ १६ ॥<br><br>वियद्व्यापी तारागणगुणितफेनोद्गमरुचिः<br>प्रवाहो वारां यः पृषतलघुदृष्टः शिरसि ते ।<br>जगद्द्वीपाकारं जलधिवलयं तेन कृतमि-<br>-त्यनेनैवोन्नेयं धृतमहिम दिव्यं तव वपुः ॥ १७ ॥<br><br>रथः क्षोणी यन्ता शतधृतिरगेन्द्रो धनुरथो<br>रथाङ्गे चन्द्रार्कौ रथचरणपाणिः शर इति ।<br>दिधक्षोस्ते कोऽयं त्रिपुरतृणमाडम्बरविधि-<br>-र्विधेयैः क्रीडन्त्यो न खलु परतन्त्राः प्रभुधियः ॥ १८ ॥<br><br>हरिस्ते साहस्रं कमलबलिमाधाय पदयो-<br>-र्यदेकोने तस्मिन् निजमुदहरन्नेत्रकमलम् ।<br>गतो भक्त्युद्रेकः परिणतिमसौ चक्रवपुषा<br>त्रयाणां रक्षायै त्रिपुरहर जागर्ति जगताम् ॥ १९ ॥<br><br>क्रतौ सुप्ते जाग्रत्त्वमसि फलयोगे क्रतुमतां<br>क्व कर्म प्रध्वस्तं फलति पुरुषाराधनमृते ।<br>अतस्त्वां सम्प्रेक्ष्य क्रतुषु फलदानप्रतिभुवं<br>श्रुतौ श्रद्धां बद्ध्वा दृढपरिकरः कर्मसु जनः ॥ २० ॥<br><br>क्रियादक्षो दक्षः क्रतुपतिरधीशस्तनुभृता-<br>-मृषीणामार्त्विज्यं शरणद सदस्याः सुरगणाः ।<br>क्रतुभ्रेषस्त्वत्तः क्रतुफलविधानव्यसनिनो<br>ध्रुवं कर्तुः श्रद्धाविधुरमभिचाराय हि मखाः ॥ २१ ॥<br><br>प्रजानाथं नाथ प्रसभमभिकं स्वां दुहितरं<br>गतं रोहिद्भूतां रिरमयिषुमृष्यस्य वपुषा ।<br>धनुष्पाणेर्यातं दिवमपि सपत्राकृतममुं<br>त्रसन्तं तेऽद्यापि त्यजति न मृगव्याधरभसः ॥ २२ ॥<br><br>स्वलावण्याशंसाधृतधनुषमह्नाय तृणवत्<br>पुरः प्लुष्टं दृष्ट्वा पुरमथन पुष्पायुधमपि ।<br>यदि स्त्रैणं देवी यमनिरत देहार्धघटना-<br>-दवैति त्वामद्धा बत वरद मुग्धा युवतयः ॥ २३ ॥<br><br>श्मशानेष्वाक्रीडा स्मरहर पिशाचाः सहचरा-<br>-श्चिताभस्मालेपः स्रगपि नृकरोटीपरिकरः ।<br>अमङ्गल्यं शीलं तव भवतु नामैवमखिलं<br>तथापि स्मर्तॄणां वरद परमं मङ्गलमसि ॥ २४ ॥<br><br>मनः प्रत्यक्चित्ते सविधमवधायात्तमरुतः<br>प्रहृष्यद्रोमाणः प्रमदसलिलोत्सङ्गितदृशः ।<br>यदालोक्याह्लादं ह्रद इव निमज्यामृतमये<br>दधत्यन्तस्तत्त्वं किमपि यमिनस्तत् किल भवान् ॥ २५ ॥<br><br>त्वमर्कस्त्वं सोमस्त्वमसि पवनस्त्वं हुतवह-<br>-स्त्वमापस्त्वं व्योम त्वमु धरणिरात्मा त्वमिति च ।<br>परिच्छिन्नामेवं त्वयि परिणता बिभ्रति गिरं<br>न विद्मस्तत्तत्त्वं वयमिह तु यत्त्वं न भवसि ॥ २६ ॥<br><br>त्रयीं तिस्रो वृत्तीस्त्रिभुवनमथो त्रीनपि सुरा-<br>-नकाराद्यैर्वर्णैस्त्रिभिरभिदधत् तीर्णविकृति ।<br>तुरीयं ते धाम ध्वनिभिरवरुन्धानमणुभिः<br>समस्तं व्यस्तं त्वां शरणद गृणात्योमिति पदम् ॥ २७ ॥<br><br>भवः शर्वो रुद्रः पशुपतिरथोग्रः सहमहां-<br>-स्तथा भीमेशानाविति यदभिधानाष्टकमिदम् ।<br>अमुष्मिन् प्रत्येकं प्रविचरति देव श्रुतिरपि<br>प्रियायास्मै धाम्ने प्रविहितनमस्योऽस्मि भवते ॥ २८ ॥<br><br>नमो नेदिष्ठाय प्रियदव दविष्ठाय च नमो<br>नमः क्षोदिष्ठाय स्मरहर महिष्ठाय च नमः ।<br>नमो वर्षिष्ठाय त्रिनयन यविष्ठाय च नमो<br>नमः सर्वस्मै ते तदिदमिति शर्वाय च नमः ॥ २९ ॥<br><br>बहुलरजसे विश्वोत्पत्तौ भवाय नमो नमः<br>प्रबलतमसे तत्संहारे हराय नमो नमः ।<br>जनसुखकृते सत्त्वोद्रिक्तौ मृडाय नमो नमः<br>प्रमहसि पदे निस्त्रैगुण्ये शिवाय नमो नमः ॥ ३० ॥<br><br>कृशपरिणति चेतः क्लेशवश्यं क्व चेदं<br>क्व च तव गुणसीमोल्लङ्घिनी शश्वदृद्धिः ।<br>इति चकितममन्दीकृत्य मां भक्तिराधा-<br>-द्वरद चरणयोस्ते वाक्यपुष्पोपहारम् ॥ ३१ ॥<br><br>असितगिरिसमं स्यात्कज्जलं सिन्धुपात्रे<br>सुरतरुवरशाखा लेखनी पत्रमुर्वी ।<br>लिखति यदि गृहीत्वा शारदा सर्वकालं<br>तदपि तव गुणानामीश पारं न याति ॥ ३२ ॥<br><br>असुरसुरमुनीन्द्रैरर्चितस्येन्दुमौले-<br>-र्ग्रथितगुणमहिम्नो निर्गुणस्येश्वरस्य ।<br>सकलगणवरिष्ठः पुष्पदन्ताभिधानः<br>रुचिरमलघुवृत्तैः स्तोत्रमेतच्चकार ॥ ३३ ॥<br><br>अहरहरनवद्यं धूर्जटेः स्तोत्रमेतत्<br>पठति परमभक्त्या शुद्धचित्तः पुमान् यः ।<br>स भवति शिवलोके रुद्रतुल्यस्तथात्र<br>प्रचुरतरधनायुः पुत्रवान् कीर्तिमांश्च ॥ ३४ ॥<br><br>महेशान्नापरो देवो महिम्नो नापरा स्तुतिः ।<br>अघोरान्नापरो मन्त्रो नास्ति तत्त्वं गुरोः परम् ॥ ३५ ॥<br><br>दीक्षा दानं तपस्तीर्थं ज्ञानं यागादिकाः क्रियाः ।<br>महिम्नः स्तवपाठस्य कलां नार्हन्ति षोडशीम् ॥ ३६ ॥<br><br>कुसुमदशननामा सर्वगन्धर्वराजः<br>शिशुशशिधरमौलेर्देवदेवस्य दासः ।<br>स खलु निजमहिम्नो भ्रष्ट एवास्य रोषात्<br>स्तवनमिदमकार्षीद्दिव्यदिव्यं महिम्नः ॥ ३७ ॥<br><br>सुरवरमुनिपूज्यं स्वर्गमोक्षैकहेतुं<br>पठति यदि मनुष्यः प्राञ्जलिर्नान्यचेताः ।<br>व्रजति शिवसमीपं किन्नरैः स्तूयमानः<br>स्तवनमिदममोघं पुष्पदन्तप्रणीतम् ॥ ३८ ॥<br><br>आसमाप्तमिदं स्तोत्रं पुण्यं गन्धर्वभाषितम् ।<br>अनौपम्यं मनोहारि शिवमीश्वरवर्णनम् ॥ ३९ ॥<br><br>इत्येषा वाङ्मयी पूजा श्रीमच्छङ्करपादयोः ।<br>अर्पिता तेन देवेशः प्रीयतां मे सदाशिवः ॥ ४० ॥<br><br>तव तत्त्वं न जानामि कीदृशोऽसि महेश्वर ।<br>यादृशोऽसि महादेव तादृशाय नमो नमः ॥ ४१ ॥<br><br>एककालं द्विकालं वा त्रिकालं यः पठेन्नरः ।<br>सर्वपापविनिर्मुक्तः शिवलोके महीयते ॥ ४२ ॥<br><br>श्रीपुष्पदन्तमुखपङ्कज निर्गतेन<br>स्तोत्रेण किल्बिषहरेण हरप्रियेण ।<br>कण्ठस्थितेन पठितेन समाहितेन<br>सुप्रीणितो भवति भूतपतिर्महेशः ॥ ४३ ॥</div>
+      <div class="note">॥ इति श्रीपुष्पदन्तविरचितं श्री शिवमहिम्नः स्तोत्रम् ॥</div>
+    </div>
+    <div class="content-card">
+      <h2>📖 शिवमहिम्न स्तोत्र — 43 श्लोकों का सरल हिंदी भावार्थ</h2>
+      <div class="meaning"><h3>श्लोक 1 का अर्थ</h3><p>शिव की महिमा का पूरा वर्णन बड़े-बड़े ज्ञानी भी नहीं कर सकते। भक्त अपनी सीमित बुद्धि से स्तुति करने का प्रयास करता है।</p><h3>श्लोक 2 का अर्थ</h3><p>शिव की महिमा वाणी और मन से परे है; वेद भी उनके स्वरूप का संकेत मात्र देते हैं।</p><h3>श्लोक 3 का अर्थ</h3><p>ब्रह्मा की वाणी भी शिव के गुणों का पूरा वर्णन नहीं कर सकती। भक्त अपनी वाणी को उनकी स्तुति से पवित्र करना चाहता है।</p><h3>श्लोक 4 का अर्थ</h3><p>शिव की शक्ति से सृष्टि की उत्पत्ति, पालन और संहार होता है।</p><h3>श्लोक 5 का अर्थ</h3><p>शिव की दिव्य सत्ता तर्क से परे है; अधूरे तर्क मनुष्य को भ्रमित कर सकते हैं।</p><h3>श्लोक 6 का अर्थ</h3><p>जगत का संचालन किसी परम अधिष्ठाता के बिना संभव नहीं; स्तोत्र शिव को उसी परम आधार के रूप में देखता है।</p><h3>श्लोक 7 का अर्थ</h3><p>लोग अलग-अलग मार्ग अपनाते हैं, पर जैसे नदियाँ समुद्र तक पहुँचती हैं, वैसे सभी मार्ग परम सत्य तक जा सकते हैं।</p><h3>श्लोक 8 का अर्थ</h3><p>शिव का वैराग्यपूर्ण रूप बताता है कि वे बाहरी वैभव और विषयों से मोहित नहीं होते।</p><h3>श्लोक 9 का अर्थ</h3><p>संसार के स्थायित्व और परिवर्तन पर अलग-अलग मत हैं; भक्त विनम्र होकर शिव की स्तुति करता है।</p><h3>श्लोक 10 का अर्थ</h3><p>ब्रह्मा और विष्णु भी अग्नि-स्तम्भ रूप शिव की सीमा नहीं जान सके; भक्ति से ही कृपा प्राप्त हुई।</p><h3>श्लोक 11 का अर्थ</h3><p>रावण की शक्ति और भुजाओं का बल शिवभक्ति से जुड़ा था; यह श्लोक भक्ति की महिमा बताता है।</p><h3>श्लोक 12 का अर्थ</h3><p>कैलास को उठाने का प्रयास करने वाले रावण का गर्व शिव के अंगूठे से शांत हुआ।</p><h3>श्लोक 13 का अर्थ</h3><p>बाणासुर की उन्नति का कारण शिव के चरणों में उसका समर्पण बताया गया है।</p><h3>श्लोक 14 का अर्थ</h3><p>जगत की रक्षा के लिए शिव ने विष को कण्ठ में धारण किया; उनका नीलकण्ठ रूप करुणा का प्रतीक है।</p><h3>श्लोक 15 का अर्थ</h3><p>कामदेव भी शिव के तप और तेज के सामने टिक नहीं सके; शिव आत्मसंयम के प्रतीक हैं।</p><h3>श्लोक 16 का अर्थ</h3><p>शिव का ताण्डव ब्रह्माण्ड में गति और संतुलन का प्रतीक है; उनका नृत्य जगत की रक्षा से जुड़ा है।</p><h3>श्लोक 17 का अर्थ</h3><p>गंगा की विशाल धारा शिव की जटाओं में समाई; यह उनकी अद्भुत शक्ति और महिमा दर्शाता है।</p><h3>श्लोक 18 का अर्थ</h3><p>त्रिपुरासुर-वध के लिए सम्पूर्ण ब्रह्माण्ड को रथ के रूप में कल्पित किया गया; शिव की शक्ति किसी साधन पर निर्भर नहीं।</p><h3>श्लोक 19 का अर्थ</h3><p>विष्णु ने कमल के स्थान पर अपना नेत्र अर्पित किया; यह गहरी भक्ति और समर्पण का उदाहरण है।</p><h3>श्लोक 20 का अर्थ</h3><p>कर्मों के फल का विधान शिव की व्यवस्था से जुड़ा बताया गया है; इसलिए मनुष्य श्रद्धा से कर्म करे।</p><h3>श्लोक 21 का अर्थ</h3><p>दक्ष के यज्ञ में अहंकार और श्रद्धा की कमी के कारण विघ्न उत्पन्न हुआ; केवल बाहरी कर्म पर्याप्त नहीं।</p><h3>श्लोक 22 का अर्थ</h3><p>शिव के रुद्र रूप द्वारा अनुचित आचरण को रोके जाने की कथा का संकेत है।</p><h3>श्लोक 23 का अर्थ</h3><p>शिव ने कामदेव को भस्म किया, फिर भी वे पार्वती के साथ अर्धनारीश्वर रूप में पूर्णता दर्शाते हैं।</p><h3>श्लोक 24 का अर्थ</h3><p>श्मशान और भस्म से जुड़े रूप के बावजूद शिव अपने भक्तों के लिए परम मंगलकारी हैं।</p><h3>श्लोक 25 का अर्थ</h3><p>योगी ध्यान में जिस आनंदमय परम तत्व का अनुभव करते हैं, स्तोत्र उसे शिव कहता है।</p><h3>श्लोक 26 का अर्थ</h3><p>सूर्य, चन्द्र, वायु, अग्नि, जल, आकाश, पृथ्वी और आत्मा—सबमें शिव की व्यापकता का भाव है।</p><h3>श्लोक 27 का अर्थ</h3><p>ॐ के अ, उ, म और उससे परे के मौन में शिव के व्यापक स्वरूप का संकेत माना गया है।</p><h3>श्लोक 28 का अर्थ</h3><p>शिव के आठ नाम उनके अनेक दिव्य रूपों और गुणों का स्मरण कराते हैं।</p><h3>श्लोक 29 का अर्थ</h3><p>शिव सबसे निकट और दूर, सूक्ष्म और महान, प्राचीन और नवीन—हर रूप में विद्यमान हैं।</p><h3>श्लोक 30 का अर्थ</h3><p>सृष्टि, संहार और कल्याण के विभिन्न कार्यों में शिव के अलग-अलग नामों का स्मरण किया गया है।</p><h3>श्लोक 31 का अर्थ</h3><p>भक्त अपनी सीमित बुद्धि और शिव की असीम महिमा के अंतर को स्वीकार कर वाणी के पुष्प अर्पित करता है।</p><h3>श्लोक 32 का अर्थ</h3><p>यदि पृथ्वी कागज़, समुद्र स्याही और कल्पवृक्ष की शाखा कलम बन जाए, तब भी शिव के गुणों का अंत नहीं लिखा जा सकता।</p><h3>श्लोक 33 का अर्थ</h3><p>गन्धर्व पुष्पदन्त ने शिव के गुणों का वर्णन करते हुए यह स्तोत्र रचा।</p><h3>श्लोक 34 का अर्थ</h3><p>यह श्लोक श्रद्धा और शुद्ध मन से स्तोत्र-पाठ की महिमा बताता है।</p><h3>श्लोक 35 का अर्थ</h3><p>स्तोत्र शिव-महिमा की श्रेष्ठ स्तुति है और अघोर मंत्र तथा गुरु-तत्त्व की महत्ता का स्मरण कराता है।</p><h3>श्लोक 36 का अर्थ</h3><p>दीक्षा, दान, तप, तीर्थ, ज्ञान और यज्ञ जैसे पुण्यकर्मों की महिमा का उल्लेख है; स्तोत्र-पाठ को भी महान भक्ति-अर्पण माना गया है।</p><h3>श्लोक 37 का अर्थ</h3><p>पुष्पदन्त नामक गन्धर्व ने शिव के प्रति अपनी भक्ति और विनय से यह स्तुति रची।</p><h3>श्लोक 38 का अर्थ</h3><p>भक्तिपूर्वक इस स्तोत्र का पाठ करने वाला शिव के समीप पहुँचने की कामना करता है।</p><h3>श्लोक 39 का अर्थ</h3><p>यह स्तोत्र शिव के अद्वितीय स्वरूप का पवित्र और मनोहर वर्णन है।</p><h3>श्लोक 40 का अर्थ</h3><p>कवि इस वाणीमय पूजा को शिव के चरणों में अर्पित करता है और उनकी प्रसन्नता की प्रार्थना करता है।</p><h3>श्लोक 41 का अर्थ</h3><p>भक्त स्वीकार करता है कि वह शिव के वास्तविक स्वरूप को पूरी तरह नहीं जानता; वह उन्हें जैसे भी हैं, वैसे ही प्रणाम करता है।</p><h3>श्लोक 42 का अर्थ</h3><p>इस श्लोक में श्रद्धा से स्तोत्र-पाठ करने की आध्यात्मिक महिमा कही गई है।</p><h3>श्लोक 43 का अर्थ</h3><p>अंतिम श्लोक कहता है कि पुष्पदन्त द्वारा रचित इस प्रिय स्तोत्र का एकाग्रता से पाठ करने पर महेश्वर प्रसन्न होते हैं।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button></div>
+    <div id="vandanaPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌼 श्री कर्पूरगौरं शिव वंदना 🌼</h2>
+        <div class="sacred-text">
+          कर्पूरगौरं करुणावतारं संसारसारं भुजगेन्द्रहारम्।<br>
+          सदा वसन्तं हृदयारविन्दे भवं भवानीसहितं नमामि॥
+        </div>
+        <div class="note">॥ ॐ नमः शिवाय ॥</div>
+      </div>
+      <div class="content-card">
+        <h2>📖 शिव वंदना का सरल हिंदी अर्थ</h2>
+        <div class="meaning">
+          मैं उन भगवान शिव को नमन करता हूँ, जो कपूर के समान उज्ज्वल और पवित्र हैं, करुणा के साक्षात स्वरूप हैं तथा संसार के मूल सार हैं।
+          जिनके गले में सर्पराज आभूषण के रूप में विराजमान हैं, जो भक्तों के हृदय-कमल में सदैव निवास करते हैं और माता भवानी के साथ विराजमान हैं।
+        </div>
+      </div>
+      <button class="panel-back" onclick="backToShivMenu()">← शिव मेन्यू पर वापस</button>
+    </div>
+
+    </div>
+
+</section>
+
+
+<!-- VISHNU INTERFACE -->
+<section id="vishnuPage">
+  <div class="divine-scene" aria-hidden="true" data-scene="vishnuPage"></div>
+  <nav>
+    <div class="logo">🪷 SHREE HARI VISHNU</div>
+    <button onclick="backToDashboard()">BACK</button>
+  </nav>
+  <div class="shiv-content">
+    <div class="shiv-symbol">🪷</div>
+    <h1 style="text-shadow:0 0 25px #38b9d5;">SHREE HARI VISHNU</h1>
+    <h2 style="color:#a8e7f3;">🪷 THE DIVINE PRESERVER 🪷</h2>
+    <div id="vishnuMenu">
+      <div class="shiv-menu-intro">अपनी पसंद का मंत्र या आरती चुनें। मंत्रों के साथ सरल हिंदी अर्थ दिया गया है।</div>
+      <div class="shiv-menu">
+        <button class="shiv-menu-button" onclick="openVishnuPanel('dwadashakshariPanel')"><span>🕉️</span>द्वादशाक्षरी मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('gayatriVishnuPanel')"><span>✨</span>विष्णु गायत्री मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('jagdishAartiPanel')"><span>🪔</span>ॐ जय जगदीश हरे आरती</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('satyanarayanAartiPanel')"><span>🌼</span>श्री सत्यनारायण आरती</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('lakshmiAartiPanel')"><span>🌺</span>माँ लक्ष्मी जी की आरती</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('kamalaMantraPanel')"><span>🪷</span>कमला मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('lakshmiGayatriPanel')"><span>✨</span>लक्ष्मी गायत्री मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('vaibhavLakshmiPanel')"><span>🌸</span>वैभव लक्ष्मी मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('lakshmiKripaPanel')"><span>🙏</span>लक्ष्मी कृपा मंत्र</button>
+        <button class="shiv-menu-button" onclick="openVishnuPanel('sarvaBhuteshuPanel')"><span>🌼</span>सर्वभूतेषु लक्ष्मी मंत्र</button>
+      </div>
+    </div>
+
+    <div id="dwadashakshariPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🕉️ श्री विष्णु द्वादशाक्षरी मंत्र</h2>
+        <div class="sacred-text">ॐ नमो भगवते वासुदेवाय ॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>ॐ — परमात्मा का पवित्र स्वर; नमो — नमन या प्रणाम; भगवते — भगवान को; वासुदेवाय — भगवान वासुदेव श्री विष्णु को। अर्थात्: मैं भगवान श्री विष्णु को श्रद्धापूर्वक प्रणाम करता/करती हूँ।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="gayatriVishnuPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>✨ श्री विष्णु गायत्री मंत्र</h2>
+        <div class="sacred-text">ॐ नारायणाय विद्महे।<br>वासुदेवाय धीमहि।<br>तन्नो विष्णुः प्रचोदयात् ॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>हम भगवान नारायण को जानें और भगवान वासुदेव का ध्यान करें। वे भगवान विष्णु हमारी बुद्धि को शुभ मार्ग की ओर प्रेरित करें।</p></div>
+        <p class="note">मंत्र के पाठ में परंपरा के अनुसार कुछ शब्द-रूपों के भेद मिल सकते हैं।</p>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="jagdishAartiPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🪔 ॐ जय जगदीश हरे</h2>
+        <div class="sacred-text">
+          ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।<br>भक्त जनों के संकट, क्षण में दूर करे॥<br><br>
+          जो ध्यावे फल पावे, दुःख बिनसे मन का।<br>सुख-सम्पत्ति घर आवे, कष्ट मिटे तन का॥<br>ॐ जय जगदीश हरे॥<br><br>
+          मात-पिता तुम मेरे, शरण गहूँ मैं किसकी।<br>तुम बिन और न दूजा, आस करूँ जिसकी॥<br>ॐ जय जगदीश हरे॥<br><br>
+          तुम पूरण परमात्मा, तुम अन्तर्यामी।<br>पारब्रह्म परमेश्वर, तुम सबके स्वामी॥<br>ॐ जय जगदीश हरे॥<br><br>
+          तुम करुणा के सागर, तुम पालनकर्ता।<br>मैं सेवक तुम स्वामी, कृपा करो भर्ता॥<br>ॐ जय जगदीश हरे॥<br><br>
+          तुम हो एक अगोचर, सबके प्राणपति।<br>किस विधि मिलूँ दयामय, तुमको मैं कुमति॥<br>ॐ जय जगदीश हरे॥<br><br>
+          दीनबन्धु दुःखहर्ता, तुम रक्षक मेरे।<br>अपने हाथ उठाओ, द्वार पड़ा तेरे॥<br>ॐ जय जगदीश हरे॥<br><br>
+          विषय-विकार मिटाओ, पाप हरो देवा।<br>श्रद्धा-भक्ति बढ़ाओ, संतन की सेवा॥<br>ॐ जय जगदीश हरे॥<br><br>
+          तन-मन-धन और जीवन, सब कुछ है तेरा।<br>तेरा तुझको अर्पण, क्या लागे मेरा॥<br><br>
+          श्री स्वामी की आरती, जो कोई नर गावे।<br>कहत शिवानंद स्वामी, सुख-सम्पत्ति पावे॥<br>ॐ जय जगदीश हरे॥
+        </div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="satyanarayanAartiPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌼 श्री सत्यनारायण भगवान की आरती</h2>
+        <div class="sacred-text">
+          जय लक्ष्मी रमणा, स्वामी जय लक्ष्मी रमणा।<br>सत्यनारायण स्वामी, जन-पातक-हरणा॥<br><br>
+          रत्न-जड़ित सिंहासन, अद्भुत छवि राजे।<br>नारद करत निराजन, घंटा ध्वनि बाजे॥<br>जय लक्ष्मी रमणा॥<br><br>
+          प्रकट भए कलि कारण, द्विज को दर्शन दीन्ह्यो।<br>बूढ़ो ब्राह्मण बनकर, कंचन महल कीन्ह्यो॥<br>जय लक्ष्मी रमणा॥<br><br>
+          दुर्बल भील कठारो, जिन पर कृपा करी।<br>चन्द्रचूड़ एक राजा, तिनकी विपत्ति हरी॥<br>जय लक्ष्मी रमणा॥<br><br>
+          वैश्य मनोरथ पायो, श्रद्धा तज दीन्ही।<br>सो फल भोग्यो प्रभुजी, फिर स्तुति कीन्ही॥<br>जय लक्ष्मी रमणा॥<br><br>
+          भाव भक्ति के कारण, छिन-छिन रूप धर्यो।<br>श्रद्धा धारण कीन्ही, तिनका काज सर्यो॥<br>जय लक्ष्मी रमणा॥<br><br>
+          ग्वाल-बाल संग राजा, वन में भक्ति करी।<br>मनवांछित फल दीन्ह्यो, दीनदयाल हरी॥<br>जय लक्ष्मी रमणा॥<br><br>
+          चढ़त प्रसाद सवायो, कदली फल मेवा।<br>धूप दीप तुलसी से, राजी सत्यदेवा॥<br>जय लक्ष्मी रमणा॥<br><br>
+          सत्यनारायण जी की आरती जो कोई नर गावे।<br>तन मन वांछित फल पावे, सुख-सम्पत्ति पावे॥<br>जय लक्ष्मी रमणा॥
+        </div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="lakshmiAartiPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌺 माँ लक्ष्मी जी की आरती</h2>
+        <div class="sacred-text">
+          ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता।<br>
+          तुमको निशदिन सेवत, हरि विष्णु विधाता॥<br><br>
+          उमा रमा ब्रह्माणी, तुम ही जग-माता।<br>
+          सूर्य चन्द्रमा ध्यावत, नारद ऋषि गाता॥<br><br>
+          दुर्गा रूप निरंजनि, सुख सम्पत्ति दाता।<br>
+          जो कोई तुमको ध्यावत, ऋद्धि सिद्धि धन पाता॥<br><br>
+          तुम पाताल निवासिनि, तुम ही शुभदाता।<br>
+          कर्म प्रभाव प्रकाशिनि, भवनिधि की त्राता॥<br><br>
+          जिस घर में तुम रहतीं, सब सद्गुण आता।<br>
+          सब सम्भव हो जाता, मन नहीं घबराता॥<br><br>
+          तुम बिन यज्ञ न होते, वस्त्र न कोई पाता।<br>
+          खान-पान का वैभव, सब तुमसे आता॥<br><br>
+          शुभ गुण मन्दिर सुन्दर, क्षीरोदधि जाता।<br>
+          रत्न चतुर्दश तुम बिन, कोई नहीं पाता॥<br><br>
+          महालक्ष्मी जी की आरती, जो कोई नर गाता।<br>
+          उर आनन्द समाता, पाप उतर जाता॥<br><br>
+          ॐ जय लक्ष्मी माता, मैया जय लक्ष्मी माता॥
+        </div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="kamalaMantraPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🪷 श्री कमला मंत्र</h2>
+        <div class="sacred-text">ॐ श्रीं ह्रीं क्लीं ऐं कमलवासिन्यै स्वाहा॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>यह माँ कमला (महालक्ष्मी) को समर्पित बीज-मंत्र है। इसमें देवी का स्मरण और उन्हें श्रद्धापूर्वक नमन करने का भाव है। बीजाक्षरों का अर्थ सामान्य शब्दों की तरह सीधे अनुवादित नहीं किया जाता।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="lakshmiGayatriPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>✨ श्री लक्ष्मी गायत्री मंत्र</h2>
+        <div class="sacred-text">ॐ महालक्ष्म्यै च विद्महे।<br>विष्णुपत्न्यै च धीमहि।<br>तन्नो लक्ष्मीः प्रचोदयात्॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>हम महालक्ष्मी जी को जानें और भगवान विष्णु की दिव्य शक्ति माता लक्ष्मी का ध्यान करें। वे माँ लक्ष्मी हमारी बुद्धि को शुभ और उत्तम मार्ग की ओर प्रेरित करें।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="vaibhavLakshmiPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌸 वैभव लक्ष्मी मंत्र</h2>
+        <div class="sacred-text">ॐ श्रीं महालक्ष्म्यै नमः॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>मैं वैभव, समृद्धि और मंगल प्रदान करने वाली माँ महालक्ष्मी को श्रद्धापूर्वक प्रणाम करता/करती हूँ।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="lakshmiKripaPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🙏 माँ लक्ष्मी कृपा मंत्र</h2>
+        <div class="sacred-text">ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>हे माँ महालक्ष्मी, आप पर मेरी श्रद्धा है। मुझ पर अपनी कृपा और शुभ आशीर्वाद बनाए रखें।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    <div id="sarvaBhuteshuPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌼 सर्वभूतेषु लक्ष्मी मंत्र</h2>
+        <div class="sacred-text">या देवी सर्वभूतेषु लक्ष्मीरूपेण संस्थिता।<br>नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥</div>
+        <div class="meaning"><h3>हिंदी अर्थ</h3><p>जो देवी सभी प्राणियों में लक्ष्मी अर्थात् समृद्धि, शुभता और मंगलमय शक्ति के रूप में विराजमान हैं, उन देवी को बार-बार नमन है।</p></div>
+      </div>
+      <button class="panel-back" onclick="backToVishnuMenu()">← विष्णु मेन्यू पर वापस</button>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SHREE RADHA INTERFACE -->
+<section id="radhaPage">
+  <div class="divine-scene" aria-hidden="true" data-scene="radhaPage"></div>
+  <nav><div class="logo">🌸 SHREE RADHA RANI</div><button onclick="backToDashboard()">BACK</button></nav>
+  <div class="shiv-content">
+    <div class="shiv-symbol">राधे</div>
+    <h1>SHREE RADHA</h1>
+    <h2>🌸 THE ETERNAL COSMIC LOVE 🌸</h2>
+    <div id="radhaMenu">
+      <div class="shiv-menu-intro">श्री राधा रानी की कृपा, नाम और भक्ति में प्रेममय भाव से प्रवेश करें।</div>
+      <div class="shiv-menu">
+        <button class="shiv-menu-button" onclick="openRadhaPanel('radhaKripaPanel')"><span>🙏</span>श्री राधा कृपाकटाक्ष स्तोत्र</button>
+        <button class="shiv-menu-button" onclick="openRadhaPanel('radha28Panel')"><span>🌸</span>श्री राधा जी के २८ नाम</button>
+        <button class="shiv-menu-button" onclick="openRadhaPanel('radhaAartiPanel')"><span>🪔</span>श्री राधा रानी की आरती</button>
+      </div>
+    </div>
+
+    <div id="radhaKripaPanel" class="shiv-panel">
+      <div class="content-card">
+        <h2>🌸 श्री राधा कृपाकटाक्ष स्तोत्रम्</h2>
+        <div class="sacred-text">
+          मुनीन्द्र-वृन्द-वन्दिते त्रिलोक-शोक-हारिणि।<br>प्रसन्न-वक्त्र-पङ्कजे निकुञ्ज-भू-विलासिनि॥<br>
+          व्रजेन्द्र-भानु-नन्दिनि व्रजेन्द्र-सूनु-सङ्गते।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          अशोक-वृक्ष-वल्लरी-वितान-मण्डप-स्थिते।<br>प्रवाल-बाल-पल्लव-प्रभा-अरुणाङ्घ्रि-कोमले॥<br>
+          वराभय-स्फुरत्करे प्रभूत-सम्पदालये।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          अनङ्ग-रङ्ग-मङ्गल-प्रसङ्ग-भङ्गुर-भ्रुवां।<br>सविभ्रमं ससम्भ्रमं दृगन्त-बाण-पातनैः॥<br>
+          निरन्तरं वशीकृत-प्रतीति-नन्दनन्दने।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          तडित्-सुवर्ण-चम्पक-प्रदीप्त-गौर-विग्रहे।<br>मुख-प्रभा-परास्त-कोटि-शारदेन्दु-मण्डले॥<br>
+          विचित्र-चित्र-सञ्चरच्चकोर-शाव-लोचने।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          मदोन्मदाति-यौवने प्रमोद-मान-मण्डिते।<br>प्रियानुराग-रञ्जिते कला-विलास-पण्डिते॥<br>
+          अनन्य-धन्य-कुञ्ज-राज्य-काम-केलि-कोविदे।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          अशेष-हाव-भाव-धीर-हीर-हार-भूषिते।<br>प्रभूत-शात-कुम्भ-कुम्भ-कुम्भि-कुम्भ-सुस्तनि॥<br>
+          प्रशस्त-मन्द-हास्य-चूर्ण-पूर्ण-सौख्य-सागरे।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          मृणाल-वाल-वल्लरी-तरङ्ग-रङ्ग-दोर्लते।<br>लताग्र-लास्य-लोल-नील-लोचनावलोकने॥<br>
+          ललल्लुलन्मिलन्मनोज्ञ-मुग्ध-मोहनाश्रये।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥<br><br>
+          सुवर्ण-मालिका-ञ्चित-त्रिरेख-कम्बु-कण्ठगे।<br>त्रिसूत्र-मङ्गली-गुण-त्रि-रत्न-दीप्ति-दीधिते॥<br>
+          सलोल-नीलकुन्तल-प्रसून-गुच्छ-गुम्फिते।<br>कदा करिष्यसीह मां कृपा-कटाक्ष-भाजनम्॥
+        </div>
+        <div class="meaning"><h3>सरल हिंदी भावार्थ</h3><p>इस स्तोत्र में श्री राधा रानी के दिव्य स्वरूप, करुणा, माधुर्य और श्रीकृष्ण के प्रति उनके अनन्य प्रेम का वर्णन है। भक्त विनम्रता से प्रार्थना करता है कि राधा रानी अपनी कृपा-दृष्टि उस पर भी बनाएँ और उसे भक्ति तथा प्रेम का मार्ग प्रदान करें।</p><p><small>पाठ-परम्पराओं में इस स्तोत्र के पाठ और श्लोक-क्रम में कुछ भिन्नताएँ मिलती हैं।</small></p></div>
+      </div>
+      <button class="panel-back" onclick="backToRadhaMenu()">← राधा मेन्यू पर वापस</button>
+    </div>
+
+    <div id="radha28Panel" class="shiv-panel">
+      <div class="content-card"><h2>🌸 श्री राधा जी के २८ नाम</h2>
+        <div class="sacred-text" style="line-height:2.15">
+          १. राधा　२. रासेश्वरी<br>३. रम्या　४. कृष्णमन्त्राधिदेवता<br>५. सर्वाद्या　६. सर्ववन्द्या<br>७. वृन्दावनविहारिणी　८. वृन्दाराध्या<br>९. रमा　१०. अशेषगोपीमण्डलपूजिता<br>११. सत्या　१२. सत्यपरा<br>१३. सत्यभामा　१४. श्रीकृष्णवल्लभा<br>१५. वृषभानुसुता　१६. गोपी<br>१७. मूलप्रकृति　१८. ईश्वरी<br>१९. गान्धर्वा　२०. राधिका<br>२१. आरम्या　२२. रुक्मिणी<br>२३. परमेश्वरी　२४. परात्परतरा<br>२५. पूर्णा　२६. पूर्णचन्द्रनिभानना<br>२७. भुक्तिमुक्तिप्रदा　२८. भवव्याधिविनाशिनी
+        </div>
+        <div class="meaning"><h3>भाव</h3><p>ये २८ नाम राधोपनिषद् में प्रचलित चार श्लोकों के क्रम के अनुसार हैं। इनमें श्री राधा रानी को रासेश्वरी, वृन्दावनविहारिणी, श्रीकृष्णवल्लभा, वृषभानुसुता और परमेश्वरी आदि नामों से स्मरण किया गया है।</p></div>
+      </div><button class="panel-back" onclick="backToRadhaMenu()">← राधा मेन्यू पर वापस</button>
+    </div>
+
+    <div id="radhaAartiPanel" class="shiv-panel">
+      <div class="content-card"><h2>🪔 श्री राधा रानी की आरती</h2>
+        <div class="sacred-text">राधारानी तेरी आरती गाऊँ, भानु दुलारी तेरी आरती गाऊँ।<br>आरती गाऊँ मैं तो वारि-वारि जाऊँ, आरती गाऊँ तोपे वारि-वारि जाऊँ॥<br><br>कीरत लाली तेरी आरती गाऊँ, श्यामा प्यारी तेरी आरती गाऊँ।<br>आरती गाऊँ मैं तो वारि-वारि जाऊँ, आरती गाऊँ तोपे वारि-वारि जाऊँ॥<br><br>बरसाने वाली तेरी आरती गाऊँ, राधारानी तेरी आरती गाऊँ।<br><br>बरसाने की ऊँची अटरिया, छवि श्यामा की लागे अति प्यारी।<br>श्रीजी छवि पे बलि-बलि जाऊँ, राधारानी तेरी आरती गाऊँ॥<br><br>लाडली तुम हो ब्रज की महारानी, महिमा तुम्हरी जाये ना बखानी।<br>ब्रजधाम में वास मैं पाऊँ, राधारानी तेरी आरती गाऊँ॥<br><br>कृष्ण हैं मिलते जिसके नाम से, जपते हैं सब बड़े ही भाव से।<br>राधे-राधे गा के तुमको मनाऊँ, राधारानी तेरी आरती गाऊँ॥<br><br>राधा नाम की अर्जी लगाकर, बरसाना मंदिर में आकर।<br>संतन संग राधा गुण गाऊँ, राधारानी तेरी आरती गाऊँ॥<br><br>भोरी-भोरी नवल किशोरी, कारे कान्हा राधा गोरी।<br>चरणों में जिनके मैं शीश झुकाऊँ, राधारानी तेरी आरती गाऊँ॥</div>
+        <div class="meaning"><h3>आरती का भावार्थ</h3><p>इस आरती में श्री राधारानी, भानु-दुलारी और कीरत-लाली के रूप में उनका गुणगान है। इसमें बरसाना, ब्रजधाम, राधा-नाम और उनके चरणों में समर्पण का भाव व्यक्त किया गया है।</p></div>
+      </div><button class="panel-back" onclick="backToRadhaMenu()">← राधा मेन्यू पर वापस</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- SHREE KRISHNA INTERFACE -->
+<section id="krishnaPage">
+  <div class="divine-scene" aria-hidden="true" data-scene="krishnaPage"></div>
+  <nav><div class="logo">🦚 SHREE KRISHNA</div><button onclick="backToDashboard()">BACK</button></nav>
+  <div class="shiv-content">
+    <div class="shiv-symbol">🦚</div>
+    <h1>SHREE KRISHNA</h1>
+    <h2>✨ THE ETERNAL FLUTE • THE COSMIC LOVE ✨</h2>
+    <div id="krishnaMenu">
+      <div class="shiv-menu-intro">मुरलीधर श्रीकृष्ण के मंत्रों और आरतियों का श्रद्धापूर्वक स्मरण करें।</div>
+      <div class="shiv-menu">
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('hareKrishnaPanel')"><span>🪷</span>हरे कृष्ण महामंत्र</button>
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('kashtaPanel')"><span>🙏</span>कष्ट नाशक श्रीकृष्ण मंत्र</button>
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('gayatriPanel')"><span>☀️</span>श्रीकृष्ण गायत्री मंत्र</button>
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('kunjBihariPanel')"><span>🪔</span>आरती कुंज बिहारी जी की</button>
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('yugalKishorPanel')"><span>🌸</span>आरती युगल किशोर जी की</button>
+        <button class="shiv-menu-button" onclick="openKrishnaPanel('bankeBihariPanel')"><span>🦚</span>आरती बाँके बिहारी लाल की</button>
+      </div>
+    </div>
+
+    <div id="hareKrishnaPanel" class="shiv-panel"><div class="content-card">
+      <h2>🪷 हरे कृष्ण महामंत्र</h2>
+      <div class="sacred-text">हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे।<br>हरे राम हरे राम, राम राम हरे हरे॥</div>
+      <div class="meaning"><h3>सरल हिंदी भावार्थ</h3><p>यह महामंत्र भगवान श्रीकृष्ण और श्रीराम के पवित्र नामों का स्मरण है। भक्त इसमें प्रभु से अपनी चेतना को शुद्ध करने और भक्ति-भाव में स्थिर करने की प्रार्थना करता है।</p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+
+    <div id="kashtaPanel" class="shiv-panel"><div class="content-card">
+      <h2>🙏 कष्ट नाशक श्रीकृष्ण मंत्र</h2>
+      <div class="sacred-text">कृष्णाय वासुदेवाय हरये परमात्मने।<br>प्रणतः क्लेशनाशाय गोविन्दाय नमो नमः॥</div>
+      <div class="meaning"><h3>सरल हिंदी अर्थ</h3><p>मैं वासुदेव श्रीकृष्ण, परमात्मा और गोविन्द को बारम्बार प्रणाम करता हूँ। हे प्रभु, आपको नमन है; आप भक्तों के कष्टों को दूर करने वाले हैं।</p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+
+    <div id="gayatriPanel" class="shiv-panel"><div class="content-card">
+      <h2>☀️ श्रीकृष्ण गायत्री मंत्र</h2>
+      <div class="sacred-text">ॐ देवकीनन्दनाय विद्महे।<br>वासुदेवाय धीमहि।<br>तन्नः कृष्णः प्रचोदयात्॥</div>
+      <div class="meaning"><h3>सरल हिंदी अर्थ</h3><p>हम देवकीनन्दन भगवान श्रीकृष्ण को जानें और वासुदेव का ध्यान करें। वे श्रीकृष्ण हमारी बुद्धि को सद्मार्ग की ओर प्रेरित करें।</p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+
+    <div id="kunjBihariPanel" class="shiv-panel"><div class="content-card"><h2>🪔 आरती कुंज बिहारी जी की</h2>
+      <div class="sacred-text">आरती कुंज बिहारी की,<br>श्री गिरिधर कृष्ण मुरारी की॥<br><br>गले में बैजंती माला,<br>बजावै मुरली मधुर बाला।<br>श्रवण में कुण्डल झलकाला,<br>नंद के आनंद नंदलाला॥<br><br>गगन सम अंग कांति काली,<br>राधिका चमक रही आली।<br>लतन में ठाढ़े बनमाली,<br>भ्रमर सी अलक, कस्तूरी तिलक, चंद्र सी झलक,<br>ललित छवि श्यामा प्यारी की।<br>श्री गिरिधर कृष्ण मुरारी की॥<br><br>कनकमय मोर-मुकुट बिलसै,<br>देवता दरसन को तरसैं।<br>गगन सों सुमन राशि बरसै,<br>बजे मुरचंग, मधुर मृदंग, ग्वालिनी संग,<br>अतुल रति गोपकुमारी की॥<br>श्री गिरिधर कृष्ण मुरारी की॥<br><br>जहाँ ते प्रकट भई गंगा,<br>सकल मल हारिणि श्रीगंगा॥<br>स्मरण ते होत मोह भंगा,<br>बसी शिव सीस, जटा के बीच, हरे अघ कीच,<br>चरण छवि श्रीबनवारी की॥<br>श्री गिरिधर कृष्ण मुरारी की॥<br><br>चमकती उज्ज्वल तट रेनु,<br>बज रही वृंदावन बेनु।<br>चहुँ दिसि गोपि ग्वाल धेनु,<br>हँसत मंद-मंद, चाँदनी चंद, कटत भव फंद,<br>टेर सुन दीन दुखारी की॥<br>श्री गिरिधर कृष्ण मुरारी की॥<br><br>आरती कुंज बिहारी की,<br>श्री गिरिधर कृष्ण मुरारी की॥</div>
+      <div class="meaning"><h3>भावार्थ</h3><p>इस आरती में श्रीकृष्ण के मनोहर रूप, मुरली की मधुर ध्वनि, वृन्दावन की लीलाओं और भक्तों के आनंद का गुणगान किया गया है।</p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+
+    <div id="yugalKishorPanel" class="shiv-panel"><div class="content-card"><h2>🌸 आरती युगल किशोर जी की</h2>
+      <div class="sacred-text">आरती युगल किशोर की कीजै।<br>तन मन धन न्योछावर कीजै॥<br><br>गौरश्याम मुख निरखन लीजै।<br>हरि का रूप नयन भरि पीजै॥<br><br>रवि शशि कोटि बदन की शोभा।<br>ताहि निरखि मेरो मन लोभा॥<br><br>ओढ़े नील पीत पट सारी।<br>कुंजबिहारी गिरिवरधारी॥<br><br>फूलन सेज फूल की माला।<br>रत्न सिंहासन बैठे नंदलाला॥<br><br>कंचन थार कपूर की बाती।<br>हरि आए निर्मल भई छाती॥<br><br>श्री पुरुषोत्तम गिरिवरधारी।<br>आरती करें सकल नर नारी॥<br><br>नंदनंदन बृजभान किशोरी।<br>परमानंद स्वामी अविचल जोरी॥</div>
+      <div class="meaning"><h3>भावार्थ</h3><p>यह आरती राधा-कृष्ण के युगल स्वरूप को समर्पित है। इसमें उनके दिव्य प्रेम, सुंदरता और भक्तों के हृदय में बसे आनंद का स्मरण किया जाता है।</p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+
+    <div id="bankeBihariPanel" class="shiv-panel"><div class="content-card"><h2>🦚 आरती बाँके बिहारी लाल की</h2>
+      <div class="sacred-text">श्री बाँके बिहारी तेरी आरती गाऊँ,<br>हे गिरिधर तेरी आरती गाऊँ।<br>आरती गाऊँ प्यारे आपको रिझाऊँ,<br>श्याम सुन्दर तेरी आरती गाऊँ।<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥<br><br>मोर मुकुट प्यारे शीश पे सोहे,<br>प्यारी बंसी मेरो मन मोहे।<br>देख छवि बलिहारी मैं जाऊँ,<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥<br><br>चरणों से निकली गंगा प्यारी,<br>जिसने सारी दुनिया तारी।<br>मैं उन चरणों के दर्शन पाऊँ,<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥<br><br>दास अनाथ के नाथ आप हो,<br>दुःख-सुख जीवन प्यारे साथ आप हो।<br>हरी चरणों में शीश झुकाऊँ,<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥<br><br>श्री हरिदास के प्यारे तुम हो,<br>मेरे मोहन जीवन धन हो।<br>देख युगल छवि बलि-बलि जाऊँ,<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥<br><br>श्री बाँके बिहारी तेरी आरती गाऊँ,<br>हे गिरिधर तेरी आरती गाऊँ।<br>आरती गाऊँ प्यारे आपको रिझाऊँ,<br>श्याम सुन्दर तेरी आरती गाऊँ।<br>श्री बाँके बिहारी तेरी आरती गाऊँ॥</div>
+      <div class="meaning"><h3>भावार्थ</h3><p>इस आरती में बाँके बिहारी जी के सुंदर स्वरूप का वंदन करते हुए उनसे भक्तों पर कृपा बनाए रखने और जीवन में सद्बुद्धि व भक्ति देने की प्रार्थना की गई है।</p><p><small>बाँके बिहारी जी की आरती के स्थानीय और मंदिर-परम्परा अनुसार अलग-अलग पाठ प्रचलित हैं।</small></p></div>
+    </div><button class="panel-back" onclick="backToKrishnaMenu()">← कृष्ण मेन्यू पर वापस</button></div>
+  </div>
+</section>
+
+
+<!-- SHRI RAM DIVINE INTERFACE -->
+<section id="ramPage">
+  <div class="divine-scene" aria-hidden="true" data-scene="ramPage"></div>
+  <nav><div class="logo">🏹 SHRI RAM</div><button onclick="backToDashboard()">BACK</button></nav>
+  <div class="ram-content" id="ramHome">
+    <div class="ram-symbol">🏹</div>
+    <h1>SHRI RAM</h1>
+    <h2>॥ मर्यादा पुरुषोत्तम ॥</h2>
+    <div class="line"></div>
+    <p class="ram-sub">धर्म, सत्य, करुणा और मर्यादा के दिव्य आदर्श।<br>श्रीराम का प्रकाश सदैव सद्मार्ग की प्रेरणा देता रहे।</p>
+    <div class="ram-symbol" style="font-size:38px">🚩 श्री राम जय राम जय जय राम 🚩</div>
+    <p class="shiv-menu-intro">श्रीराम आरती एवं पवित्र मंत्र</p>
+  </div>
+
+  <div class="shiv-menu" id="ramMenu">
+    <button class="shiv-menu-button" onclick="openRamPanel('ramAartiPanel')"><span>🪔</span>आरती श्री रामचन्द्र जी</button>
+    <button class="shiv-menu-button" onclick="openRamPanel('ramTarakPanel')"><span>🚩</span>श्री राम तारक मंत्र</button>
+    <button class="shiv-menu-button" onclick="openRamPanel('ramGayatriPanel')"><span>☀️</span>श्री राम गायत्री मंत्र</button>
+    <button class="shiv-menu-button" onclick="openRamPanel('ramDhyanPanel')"><span>🙏</span>श्री राम ध्यान मंत्र</button>
+  </div>
+
+  <div id="ramAartiPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>🪔 आरती श्री रामचन्द्र जी</h2>
+      <div class="sacred-text">
+        श्री रामचन्द्र कृपालु भजु मन, हरण भव भय दारुणम्।<br>
+        नवकंजलोचन कंजमुख, करकंज पदकंजारुणम्॥<br><br>
+        भजु दीनबंधु दिनेश दानव, दैत्यवंश निकन्दनम्।<br>
+        रघुनन्द आनन्दकन्द, कौशलचन्द दशरथनन्दनम्॥<br><br>
+        सिर मुकुट कुंडल तिलक चारु, उदार अंगविभूषणम्।<br>
+        आजानुभुज शरचापधर, संग्रामजित खरदूषणम्॥<br><br>
+        इति वदति तुलसीदास, शंकर-शेष-मुनि-मनरंजनम्।<br>
+        मम हृदयकंज निवास कुरु, कामादि खलदल गंजनम्॥<br><br>
+        मन जाहि राच्यो मिलहि सो वर, सहज सुन्दर सांवरो।<br>
+        करुणा निधान सुजान शील, स्नेह जानत रावरो॥<br><br>
+        एहि भाँति गौरी असीस सुनि, सिय सहित हिय हरषित अली।<br>
+        तुलसी भवानीहि पूजि पुनि-पुनि, मुदित मन मंदिर चली॥
+      </div>
+      <div class="meaning"><h3>भावार्थ</h3><p>इस स्तुति में गोस्वामी तुलसीदास जी भगवान श्रीराम के करुणामय, सुंदर और दिव्य स्वरूप का स्मरण करते हैं। वे प्रभु से अपने हृदय में निवास करने और काम आदि विकारों को दूर करने की प्रार्थना करते हैं। अंतिम पदों में सीता स्वयंवर से पहले माता गौरी के आशीर्वाद और माता भवानी की पूजा का प्रसंग आता है।</p><p><small>नोट: तुम्हारी भेजी पुस्तक में इसे “आरती श्री रामचन्द्र जी” कहा गया है। इसका प्रचलित पाठ तुलसीदास जी की श्रीराम स्तुति के रूप में भी जाना जाता है। अलग-अलग पुस्तकों में कुछ शब्दों की वर्तनी/पाठांतर मिल सकते हैं।</small></p></div>
+    </div>
+    <button class="panel-back" onclick="backToRamMenu()">← श्रीराम मेन्यू पर वापस</button>
+  </div>
+
+  <div id="ramTarakPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>🚩 श्री राम तारक मंत्र</h2>
+      <div class="sacred-text">श्री राम जय राम जय जय राम॥</div>
+      <div class="meaning"><h3>हिंदी भावार्थ</h3><p>हे प्रभु श्रीराम! आपकी जय हो। आपका पावन नाम मन को शांति, साहस और सद्बुद्धि की प्रेरणा देता है।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToRamMenu()">← श्रीराम मेन्यू पर वापस</button>
+  </div>
+
+  <div id="ramGayatriPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>☀️ श्री राम गायत्री मंत्र</h2>
+      <div class="sacred-text">ॐ दाशरथाय विद्महे।<br>सीतावल्लभाय धीमहि।<br>तन्नो रामः प्रचोदयात्॥</div>
+      <div class="meaning"><h3>हिंदी भावार्थ</h3><p>हम राजा दशरथ के पुत्र भगवान श्रीराम को जानें और माता सीता के प्रिय प्रभु का ध्यान करें। वे श्रीराम हमारी बुद्धि को सत्कर्म और धर्म के मार्ग पर प्रेरित करें।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToRamMenu()">← श्रीराम मेन्यू पर वापस</button>
+  </div>
+
+  <div id="ramDhyanPanel" class="shiv-panel">
+    <div class="content-card">
+      <h2>🙏 श्री राम ध्यान मंत्र</h2>
+      <div class="sacred-text">रामाय रामभद्राय रामचन्द्राय वेधसे।<br>रघुनाथाय नाथाय सीतायाः पतये नमः॥</div>
+      <div class="meaning"><h3>हिंदी भावार्थ</h3><p>भगवान श्रीराम, रामभद्र, रामचन्द्र, रघुनाथ और माता सीता के स्वामी प्रभु को मेरा नमन है। यह मंत्र प्रभु के विभिन्न मंगलमय नामों का स्मरण कराता है।</p></div>
+    </div>
+    <button class="panel-back" onclick="backToRamMenu()">← श्रीराम मेन्यू पर वापस</button>
+  </div>
+</section>
+
+
+
+<!-- SANKATMOCHAN HANUMAN DIVINE INTERFACE -->
+<section id="hanumanPage" style="display:none">
+  <div class="divine-scene" aria-hidden="true" data-scene="hanumanPage"></div>
+  <nav><div class="logo">🚩 SANKATMOCHAN HANUMAN</div><button onclick="backToDashboard()">BACK</button></nav>
+  <div class="hanuman-content" id="hanumanHome">
+    <div class="hanuman-symbol">🚩</div>
+    <h1>SANKATMOCHAN HANUMAN</h1>
+    <h2>॥ रामदूत अतुलित बलधामा ॥</h2>
+    <p class="hanuman-sub">भक्ति, साहस, सेवा और श्रीराम के प्रति अटूट समर्पण का दिव्य स्मरण।</p>
+  </div>
+  <div class="hanuman-menu" id="hanumanMenu">
+    <button class="shiv-menu-button" onclick="openHanumanPanel('hanumanAartiPanel')"><span>🪔</span>श्री हनुमान जी की आरती</button>
+    <button class="shiv-menu-button" onclick="openHanumanPanel('hanumanVijayPanel')"><span>🚩</span>हनुमान विजय मंत्र</button>
+    <button class="shiv-menu-button" onclick="openHanumanPanel('hanumanChalisaPanel')"><span>🙏</span>श्री हनुमान चालीसा</button>
+    <button class="shiv-menu-button" onclick="openHanumanPanel('bajrangBaanPanel')"><span>🔱</span>श्री बजरंग बाण</button>
+  </div>
+  <div id="hanumanAartiPanel" class="shiv-panel">
+    <div class="content-card"><h2>🪔 श्री हनुमान जी की आरती</h2><div class="sacred-text">
+      आरती कीजै हनुमान लला की। दुष्ट दलन रघुनाथ कला की॥<br><br>
+      जाके बल से गिरिवर कांपे। रोग-दोष जाके निकट न झांके॥<br>
+      अंजनि पुत्र महा बलदायी। संतन के प्रभु सदा सहाई॥<br><br>
+      दे बीरा रघुनाथ पठाए। लंका जारि सिया सुधि लाए॥<br>
+      लंका सो कोट समुद्र सी खाई। जात पवनसुत बार न लाई॥<br><br>
+      लंका जारि असुर संहारे। सियारामजी के काज संवारे॥<br>
+      लक्ष्मण मूर्छित पड़े सकारे। लाए संजीवन प्राण उबारे॥<br><br>
+      पैठि पाताल तोरि जमकारे। अहिरावण की भुजा उखाड़े॥<br>
+      बाएं भुजा असुर दल मारे। दाहिने भुजा संतजन तारे॥<br><br>
+      सुर-नर-मुनि जन आरती उतारें। जय जय जय हनुमान उचारें॥<br>
+      कंचन थार कपूर लौ छाई। आरती करत अंजना माई॥<br><br>
+      जो हनुमानजी की आरती गावै। बसि बैकुंठ परम पद पावै॥<br>
+      लंकाविध्वंस किए रघुराई। तुलसीदास स्वामी कीर्ति गाई॥<br><br>
+      आरती कीजै हनुमान लला की। दुष्ट दलन रघुनाथ कला की॥
+    </div><div class="meaning"><h3>भावार्थ</h3><p>इस आरती में हनुमान जी के बल, सेवा, संकटमोचन स्वरूप और श्रीराम के कार्यों के प्रति उनके समर्पण का गुणगान किया गया है।</p></div></div>
+    <button class="panel-back" onclick="backToHanumanMenu()">← हनुमान मेन्यू पर वापस</button>
+  </div>
+  <div id="hanumanVijayPanel" class="shiv-panel"><div class="content-card"><h2>🚩 हनुमान विजय मंत्र</h2><div class="sacred-text">ॐ हं हनुमते रुद्रात्मकाय हुं फट्॥</div><div class="meaning"><h3>भावार्थ</h3><p>यह हनुमान जी के रुद्रात्मक, शक्तिशाली और रक्षक स्वरूप का स्मरण करने वाला मंत्र है। इसे श्रद्धा और शांत मन से जपें।</p></div></div><button class="panel-back" onclick="backToHanumanMenu()">← हनुमान मेन्यू पर वापस</button></div>
+  <div id="hanumanChalisaPanel" class="shiv-panel"><div class="content-card"><h2>🙏 श्री हनुमान चालीसा</h2><div class="sacred-text">
+    ॥ दोहा ॥<br>श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।<br>बरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥<br>बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।<br>बल बुद्धि विद्या देहु मोहिं, हरहु कलेस बिकार॥<br><br>
+    ॥ चौपाई ॥<br>
+    जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुँ लोक उजागर॥<br>
+    रामदूत अतुलित बल धामा। अंजनि-पुत्र पवनसुत नामा॥<br>
+    महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥<br>
+    कंचन बरन बिराज सुबेसा। कानन कुण्डल कुँचित केसा॥<br>
+    हाथ बज्र औ ध्वजा बिराजै। काँधे मूँज जनेऊ साजै॥<br>
+    शंकर सुवन केसरी नंदन। तेज प्रताप महा जग वंदन॥<br>
+    विद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥<br>
+    प्रभु चरित्र सुनिबे को रसिया। राम लखन सीता मन बसिया॥<br>
+    सूक्ष्म रूप धरि सियहिं दिखावा। विकट रूप धरि लंक जरावा॥<br>
+    भीम रूप धरि असुर सँहारे। रामचंद्र के काज सँवारे॥<br>
+    लाय सजीवन लखन जियाये। श्री रघुबीर हरषि उर लाये॥<br>
+    रघुपति कीन्ही बहुत बड़ाई। तुम मम प्रिय भरतहि सम भाई॥<br>
+    सहस बदन तुम्हरो जस गावैं। अस कहि श्रीपति कंठ लगावैं॥<br>
+    सनकादिक ब्रह्मादि मुनीसा। नारद सारद सहित अहीसा॥<br>
+    जम कुबेर दिगपाल जहाँ ते। कवि कोविद कहि सके कहाँ ते॥<br>
+    तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥<br>
+    तुम्हरो मंत्र विभीषण माना। लंकेश्वर भए सब जग जाना॥<br>
+    जुग सहस्र जोजन पर भानू। लील्यो ताहि मधुर फल जानू॥<br>
+    प्रभु मुद्रिका मेलि मुख माहीं। जलधि लाँघि गये अचरज नाहीं॥<br>
+    दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥<br>
+    राम दुआरे तुम रखवारे। होत न आज्ञा बिनु पैसारे॥<br>
+    सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डरना॥<br>
+    आपन तेज सम्हारो आपै। तीनों लोक हाँक तें काँपै॥<br>
+    भूत पिशाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥<br>
+    नासै रोग हरै सब पीरा। जपत निरंतर हनुमत बीरा॥<br>
+    संकट तें हनुमान छुड़ावै। मन क्रम वचन ध्यान जो लावै॥<br>
+    सब पर राम तपस्वी राजा। तिनके काज सकल तुम साजा॥<br>
+    और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥<br>
+    चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥<br>
+    साधु संत के तुम रखवारे। असुर निकंदन राम दुलारे॥<br>
+    अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥<br>
+    राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥<br>
+    तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥<br>
+    अन्त काल रघुबर पुर जाई। जहाँ जन्म हरि-भक्त कहाई॥<br>
+    और देवता चित्त न धरई। हनुमत सेइ सर्व सुख करई॥<br>
+    संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥<br>
+    जै जै जै हनुमान गोसाईं। कृपा करहु गुरुदेव की नाईं॥<br>
+    जो सत बार पाठ कर कोई। छूटहि बंदि महा सुख होई॥<br>
+    जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥<br>
+    तुलसीदास सदा हरि चेरा। कीजै नाथ हृदय महँ डेरा॥<br><br>
+    ॥ दोहा ॥<br>पवनतनय संकट हरन, मंगल मूरति रूप।<br>राम लखन सीता सहित, हृदय बसहु सुर भूप॥
+  </div></div><button class="panel-back" onclick="backToHanumanMenu()">← हनुमान मेन्यू पर वापस</button></div>
+  <div id="bajrangBaanPanel" class="shiv-panel"><div class="content-card"><h2>🔱 श्री बजरंग बाण</h2><div class="sacred-text">
+    ॥ दोहा ॥<br>निश्चय प्रेम प्रतीति ते, बिनय करै सनमान।<br>तेहि के कारज सकल शुभ, सिद्ध करै हनुमान॥<br><br>
+    ॥ चौपाई ॥<br>
+    जय हनुमंत संत हितकारी। सुन लीजै प्रभु अरज हमारी॥<br>
+    जन के काज विलंब न कीजै। आतुर दौरि महा सुख दीजै॥<br>
+    जैसे कूदि सिंधु महिपारा। सुरसा बदन पैठि बिस्तारा॥<br>
+    आगे जाय लंकिनी रोका। मारेहु लात गई सुरलोका॥<br>
+    जाय विभीषण को सुख दीन्हा। सीता निरखि परम पद लीन्हा॥
+    बाग उजारि सिंधु महँ बोरा। अति आतुर जमकातर तोरा॥<br>
+    अक्षय कुमार मारि संहारा। लूम लपेटि लंक को जारा॥<br>
+    लाह समान लंक जरि गई। जय जय धुनि सुरपुर नभ भई॥<br>
+    अब विलंब केहि कारण स्वामी। कृपा करहु उर अंतर्यामी॥<br>
+    जय जय लखन प्राण के दाता। आतुर होइ दुख करहु निपाता॥<br>
+    जै गिरिधर जै जै सुख सागर। सुर समूह समरथ भट नागर॥<br>
+    ॐ हनु हनु हनुमंत हठीले। बैरिहि मारु बज्र की कीले॥<br>
+    गदा बज्र लै बैरिहि मारो। महाराज निज दास उबारो॥<br>
+    सुन हुंकार हुंकार महाप्रभु। धावहु सकल संकट के शत्रु॥<br>
+    ॐ ह्रीं ह्रीं ह्रीं हनुमंत कपीसा। ॐ हुं हुं हुं हनु अरि उर शीशा॥<br>
+    सत्य होहु हरि शपथ पाय कै। रामदूत धरु मारु धाय कै॥<br>
+    जय जय जय हनुमंत अगाधा। दुख पावत जन केहि अपराधा॥<br>
+    पूजा जप तप नेम अचारा। नहि जानत कछु दास तुम्हारा॥<br>
+    वन उपवन मग गिरि गृह माहीं। तुम्हरे बल हौं डरपत नाहीं॥<br>
+    पाय परौं कर जोरि मनावौं। यहि अवसर अब केहि गोहरावौं॥<br>
+    जय अंजनि कुमार बलवंता। शंकर सुवन वीर हनुमंता॥<br>
+    बदन कराल काल कुल घालक। राम सहाय सदा प्रतिपालक॥<br>
+    भूत प्रेत पिशाच निशाचर। अग्नि बैताल काल मारीमर॥<br>
+    इन्हें मारु तोहि शपथ राम की। राखु नाथ मरजाद नाम की॥<br>
+    जनकसुता हरि दास कहावौ। ताकी शपथ विलंब न लावौ॥<br>
+    जय जय जय धुनि होत अकासा। सुमिरत होत दुसह दुख नासा॥<br>
+    चरण शरण कर जोरि मनावौं। यहि अवसर अब केहि गोहरावौं॥<br><br>
+    ॥ दोहा ॥<br>उर प्रतीति दृढ़, सरन ह्वै, पाठ करै धरि ध्यान।<br>बाधा सब हरि, करैं सब, सिद्ध करैं हनुमान॥
+  </div><div class="meaning"><h3>भावार्थ</h3><p>बजरंग बाण में हनुमान जी की वीरता, श्रीराम के प्रति उनकी निष्ठा और भक्त की विनती का वर्णन है। अलग-अलग परम्पराओं में इसके पाठ में कुछ शब्दांतर मिलते हैं।</p></div></div><button class="panel-back" onclick="backToHanumanMenu()">← हनुमान मेन्यू पर वापस</button></div>
+</section>
+
+<script>
+
+/* FLOATING PARTICLES */
+
+for (let i = 0; i < 30; i++) {
+
+    let particle = document.createElement("div");
+
+    particle.className = "particle";
+    particle.innerHTML = "✧";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (5 + Math.random() * 8) + "s";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+    particle.style.fontSize = (10 + Math.random() * 20) + "px";
+
+    document.body.appendChild(particle);
+}
+
+
+
+
+/* PAGE-SPECIFIC LIVE DIVINE BACKGROUNDS — Radha kept exactly as-is */
+const sceneDefinitions = {
+  shivPage: { count: 34, kind: 'shiv-atmosphere' },
+  vishnuPage: { count: 30, kind: 'vishnu-atmosphere' },
+  radhaPage: { items: ['🌸','🌺','🌷','💮','🌸','🌼','🌺','🌷','💮','🌸','🌼','🌺','🌷','🌸'], classNames: Array(14).fill('flower-petal') },
+  krishnaPage: { count: 32, kind: 'krishna-atmosphere' },
+  ramPage: { count: 30, kind: 'ram-atmosphere' },
+  hanumanPage: { count: 48, kind: 'hanuman-atmosphere' }
+};
+Object.entries(sceneDefinitions).forEach(([pageId, config]) => {
+  const scene = document.querySelector(`[data-scene="${pageId}"]`);
+  if (!scene) return;
+  if (pageId === 'shivPage') {
+    // Natural rain only. No artificial lightning flashes or symbols.
+    for (let i = 0; i < 62; i++) {
+      const drop = document.createElement('i'); drop.className = 'shiv-rain-drop';
+      drop.style.left = (Math.random() * 100) + '%';
+      drop.style.animationDuration = (1.8 + Math.random() * 3.8) + 's';
+      drop.style.animationDelay = (-Math.random() * 6) + 's';
+      drop.style.opacity = (0.16 + Math.random() * 0.38).toFixed(2);
+      drop.style.height = (10 + Math.random() * 24) + 'px';
+      scene.appendChild(drop);
+    }
+  }
+  if (pageId === 'radhaPage') {
+    config.items.forEach((symbol, index) => {
+      const item = document.createElement('span');
+      item.className = 'scene-item ' + config.classNames[index]; item.textContent = symbol;
+      item.style.left = (Math.random() * 96) + '%';
+      item.style.animationDuration = (9 + Math.random() * 13) + 's';
+      item.style.animationDelay = (-Math.random() * 18) + 's';
+      scene.appendChild(item);
+    });
+    return;
+  }
+  if (pageId === 'vishnuPage') {
+    // Fine stars falling through a deep-space nebula, with slow purple energy currents.
+    for (let i = 0; i < 34; i++) {
+      const star = document.createElement('i');
+      star.className = 'vishnu-falling-star';
+      star.style.left = (Math.random() * 100) + '%';
+      star.style.setProperty('--tail', (18 + Math.random() * 42) + 'px');
+      star.style.setProperty('--travel', (Math.random() * 90 - 45) + 'px');
+      star.style.setProperty('--fall', (5.5 + Math.random() * 8) + 's');
+      star.style.animationDelay = (-Math.random() * 14) + 's';
+      star.style.opacity = (0.35 + Math.random() * 0.55).toFixed(2);
+      scene.appendChild(star);
+    }
+    for (let i = 0; i < 5; i++) {
+      const energy = document.createElement('i');
+      energy.className = 'vishnu-energy' + (i % 2 ? ' violet' : '');
+      energy.style.left = (Math.random() * 82 - 8) + '%';
+      energy.style.top = (Math.random() * 85 - 5) + '%';
+      energy.style.setProperty('--flow', (16 + Math.random() * 18) + 's');
+      energy.style.animationDelay = (-Math.random() * 20) + 's';
+      scene.appendChild(energy);
+    }
+    return;
+  }
+  // Small atmospheric particles create continuous depth and visible movement.
+  for (let i = 0; i < config.count; i++) {
+    const mote = document.createElement('i');
+    mote.className = 'atmosphere-mote ' + config.kind;
+    mote.style.left = (Math.random() * 100) + '%';
+    mote.style.top = (Math.random() * 110) + '%';
+    mote.style.setProperty('--drift', (Math.random() * 110 - 55) + 'px');
+    mote.style.setProperty('--duration', (7 + Math.random() * 13) + 's');
+    mote.style.animationDelay = (-Math.random() * 18) + 's';
+    mote.style.opacity = (0.22 + Math.random() * 0.55).toFixed(2);
+    const size = 1 + Math.random() * 3;
+    mote.style.width = size + 'px'; mote.style.height = size + 'px';
+    scene.appendChild(mote);
+  }
+});
+
+
+
+/* Extra Krishna and Ram motion layers; Radha and Shiv are untouched. */
+(function addKrishnaAndRamEffects(){
+  const krishnaScene=document.querySelector('[data-scene="krishnaPage"]');
+  if(krishnaScene){
+    const chakra=document.createElement('div'); chakra.className='krishna-sudarshan'; chakra.setAttribute('aria-hidden','true'); krishnaScene.appendChild(chakra);
+    for(let i=0;i<52;i++){
+      const star=document.createElement('i'); star.className='krishna-gold-star';
+      star.style.left=(Math.random()*100)+'%';
+      star.style.setProperty('--sway',(Math.random()*90-45)+'px');
+      star.style.animationDuration=(5+Math.random()*8)+'s';
+      star.style.animationDelay=(-Math.random()*13)+'s';
+      star.style.opacity=(.35+Math.random()*.6).toFixed(2);
+      const size=1.5+Math.random()*2.5; star.style.width=size+'px'; star.style.height=size+'px';
+      krishnaScene.appendChild(star);
+    }
+  }
+  const ramScene=document.querySelector('[data-scene="ramPage"]');
+  if(ramScene){
+    [[18,24,0],[76,19,1.4],[87,54,2.8],[29,68,3.6],[57,39,2.1],[9,48,4.1]].forEach(([x,y,delay])=>{
+      const burst=document.createElement('i'); burst.className='ram-firework';
+      burst.style.left=x+'%'; burst.style.top=y+'%'; burst.style.animationDelay=(-delay)+'s';
+      ramScene.appendChild(burst);
+    });
+  }
+})();
+
+/* PAGE NAVIGATION */
+
+function enterWebsite() {
+
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "block";
+
+    document.getElementById("shivPage").style.display = "none";
+    document.getElementById("vishnuPage").style.display = "none";
+    document.getElementById("radhaPage").style.display = "none";
+    document.getElementById("krishnaPage").style.display = "none";
+    document.getElementById("ramPage").style.display = "none";
+    document.getElementById("hanumanPage").style.display = "none";
+
+    window.scrollTo(0, 0);
+}
+
+function openShiv() {
+
+    document.getElementById("dashboard").style.display = "none";
+
+    document.getElementById("shivPage").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+function openVishnu() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("shivPage").style.display = "none";
+    document.getElementById("vishnuPage").style.display = "block";
+    ["radhaPage", "krishnaPage", "ramPage", "hanumanPage"].forEach(id => document.getElementById(id).style.display = "none");
+    window.scrollTo(0, 0);
+}
+
+function backToDashboard() {
+
+    document.getElementById("shivPage").style.display = "none";
+    document.getElementById("vishnuPage").style.display = "none";
+    document.getElementById("radhaPage").style.display = "none";
+    document.getElementById("krishnaPage").style.display = "none";
+    document.getElementById("ramPage").style.display = "none";
+    document.getElementById("hanumanPage").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+
+    document.getElementById("dashboard").style.display = "none";
+
+    document.getElementById("shivPage").style.display = "none";
+    document.getElementById("vishnuPage").style.display = "none";
+    document.getElementById("radhaPage").style.display = "none";
+    document.getElementById("krishnaPage").style.display = "none";
+    document.getElementById("ramPage").style.display = "none";
+    document.getElementById("hanumanPage").style.display = "none";
+
+    document.getElementById("home").style.display = "flex";
+
+    window.scrollTo(0, 0);
+}
+
+
+function openShivPanel(panelId) {
+    document.getElementById("shivMenu").style.display = "none";
+    document.querySelectorAll(".shiv-panel").forEach(panel => {
+        panel.style.display = "none";
+    });
+    document.getElementById(panelId).style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function backToShivMenu() {
+    document.querySelectorAll(".shiv-panel").forEach(panel => {
+        panel.style.display = "none";
+    });
+    document.getElementById("shivMenu").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+
+function openVishnuPanel(panelId) {
+    document.getElementById("vishnuMenu").style.display = "none";
+    document.querySelectorAll("#vishnuPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById(panelId).style.display = "block";
+    window.scrollTo(0, 0);
+}
+function backToVishnuMenu() {
+    document.querySelectorAll("#vishnuPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById("vishnuMenu").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function openRadha() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("shivPage").style.display = "none";
+    document.getElementById("vishnuPage").style.display = "none";
+    document.getElementById("radhaPage").style.display = "block";
+    ["krishnaPage", "ramPage"].forEach(id => document.getElementById(id).style.display = "none");
+    backToRadhaMenu();
+    window.scrollTo(0, 0);
+}
+function openRadhaPanel(panelId) {
+    document.getElementById("radhaMenu").style.display = "none";
+    document.querySelectorAll("#radhaPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById(panelId).style.display = "block";
+    window.scrollTo(0, 0);
+}
+function backToRadhaMenu() {
+    document.querySelectorAll("#radhaPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById("radhaMenu").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+
+function openKrishna() {
+    document.getElementById("dashboard").style.display = "none";
+    ["shivPage", "vishnuPage", "radhaPage", "hanumanPage"].forEach(id => document.getElementById(id).style.display = "none");
+    document.getElementById("krishnaPage").style.display = "block";
+    document.getElementById("ramPage").style.display = "none";
+    document.getElementById("hanumanPage").style.display = "none";
+    backToKrishnaMenu();
+    window.scrollTo(0, 0);
+}
+function openRam() {
+    document.getElementById("dashboard").style.display = "none";
+    ["shivPage", "vishnuPage", "radhaPage", "krishnaPage", "hanumanPage"].forEach(id => document.getElementById(id).style.display = "none");
+    document.getElementById("ramPage").style.display = "block";
+    backToRamMenu();
+    window.scrollTo(0, 0);
+}
+function openRamPanel(panelId) {
+    document.getElementById("ramMenu").style.display = "none";
+    document.getElementById("ramHome").style.display = "none";
+    document.querySelectorAll("#ramPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById(panelId).style.display = "block";
+    window.scrollTo(0, 0);
+}
+function backToRamMenu() {
+    document.querySelectorAll("#ramPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById("ramHome").style.display = "block";
+    document.getElementById("ramMenu").style.display = "grid";
+    window.scrollTo(0, 0);
+}
+
+function openKrishnaPanel(panelId) {
+    document.getElementById("krishnaMenu").style.display = "none";
+    document.querySelectorAll("#krishnaPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById(panelId).style.display = "block";
+    window.scrollTo(0, 0);
+}
+function backToKrishnaMenu() {
+    document.querySelectorAll("#krishnaPage .shiv-panel").forEach(panel => panel.style.display = "none");
+    document.getElementById("krishnaMenu").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+
+
+
+function openHanuman() {
+  document.getElementById("dashboard").style.display = "none";
+  ["shivPage","vishnuPage","radhaPage","krishnaPage","ramPage"].forEach(id => document.getElementById(id).style.display = "none");
+  document.getElementById("hanumanPage").style.display = "block";
+  backToHanumanMenu();
+  window.scrollTo(0,0);
+}
+function openHanumanPanel(panelId) {
+  document.getElementById("hanumanHome").style.display = "none";
+  document.getElementById("hanumanMenu").style.display = "none";
+  document.querySelectorAll("#hanumanPage .shiv-panel").forEach(panel => panel.style.display = "none");
+  document.getElementById(panelId).style.display = "block";
+  window.scrollTo(0,0);
+}
+function backToHanumanMenu() {
+  document.querySelectorAll("#hanumanPage .shiv-panel").forEach(panel => panel.style.display = "none");
+  document.getElementById("hanumanHome").style.display = "block";
+  document.getElementById("hanumanMenu").style.display = "grid";
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
